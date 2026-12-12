@@ -5,6 +5,7 @@ on:
   push:
     branches: [claude/busy-heisenberg-yctfne]
     paths: ['.github/workflows/verif-routes.yml']
+# essai 2
 jobs:
   verif:
     runs-on: ubuntu-latest
@@ -33,25 +34,16 @@ jobs:
           sel = (jets + others)[:12]
           for a in sel: print(" ", a.get("flight"), a.get("r"), a.get("t"), a.get("alt_baro"))
           planes = [{"callsign": a["flight"].strip(), "lat": a["lat"], "lng": a["lon"]} for a in sel]
-          s, b = get("https://api.adsb.lol/api/0/routeset", {"planes": planes})
-          print("routeset HTTP", s)
-          try:
-              for r in json.loads(b):
-                  print("  ", r.get("callsign"), r.get("airport_codes"), r.get("plausible"))
-          except Exception: print(b[:300])
-          for a in (jets or sel)[:3]:
-              hx = a["hex"]
-              for kind in ("recent", "full"):
-                  url = f"https://globe.adsb.lol/data/traces/{hx[-2:]}/trace_{kind}_{hx}.json"
-                  for hdr in ({}, {"Referer": "https://globe.adsb.lol/"}):
-                      s, b = get(url, extra=hdr)
-                      info = ""
-                      if s == 200:
-                          try:
-                              d = json.loads(b); t = d.get("trace", [])
-                              info = f"points={len(t)} premier={t[0][:4] if t else None} dernier={t[-1][:4] if t else None}"
-                          except Exception as e: info = "non-json " + str(b[:80])
-                      print(f"trace {kind} {hx} ref={bool(hdr)} HTTP {s} {info}")
+          for a in sel[:8]:
+              cs = a["flight"].strip()
+              s, b = get(f"https://api.adsb.lol/api/0/route/{cs}/{a['lat']}/{a['lon']}")
+              try:
+                  r = json.loads(b); print("route", cs, s, r.get("airport_codes"), r.get("plausible"))
+              except Exception: print("route", cs, s, b[:120])
+          s, b = get("https://api.adsb.lol/api/0/routeset", {"planes": [{"callsign": a["flight"].strip(), "lat": a["lat"], "lng": a["lon"]} for a in sel[:8]]})
+          print("routeset", s, len(b), b[:300])
+          s, b = get("https://api.adsb.lol/api/0/airport/LFMD")
+          print("airport LFMD", s, b[:200])
           if jets:
               s, b = get(f"https://api.adsb.lol/v2/hex/{jets[0]['hex']}")
               print("v2/hex HTTP", s, str(b[:120]))
