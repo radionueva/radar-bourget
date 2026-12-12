@@ -1,0 +1,16 @@
+# Workflow TEMPORAIRE : vérifie si les API acceptent les appels depuis un navigateur (CORS).
+name: verif-cors
+on: [push, workflow_dispatch]
+jobs:
+  verif:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for u in "https://api.adsb.lol/v2/point/48.969/2.441/25" "https://api.airplanes.live/v2/point/48.969/2.441/25"; do
+            echo "=== GET $u"
+            curl -s -m 20 -D - -o body.json -H "Origin: https://radionueva.github.io" "$u" | grep -i -E "^HTTP|access-control|content-type" || true
+            head -c 400 body.json; echo
+            echo "=== OPTIONS $u"
+            curl -s -m 20 -X OPTIONS -D - -o /dev/null -H "Origin: https://radionueva.github.io" -H "Access-Control-Request-Method: GET" "$u" | grep -i -E "^HTTP|access-control" || true
+            sleep 2
+          done
