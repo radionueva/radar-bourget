@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0b0f14">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icone-180.png">
+  <title>Historique — Radar Le Bourget</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <h1>Historique</h1>
+    <div id="maj" class="discret">Chargement…</div>
+
+    <h2>Aujourd'hui</h2>
+    <div class="carte-info">
+      <div class="chiffre" id="nb-jour">–</div>
+      <div id="liste-jour"></div>
+    </div>
+
+    <h2>7 derniers jours</h2>
+    <div class="carte-info" id="semaine"></div>
+
+    <h2>Top des modèles du mois</h2>
+    <div class="carte-info" id="top-mois"></div>
+
+    <p class="credits-page">
+      Relevé automatique toutes les 15 minutes environ (jets d'affaires au sol ou à basse
+      altitude au Bourget, un passage par avion et par jour). Liste non exhaustive.<br>
+      Données : <a href="https://adsb.lol" target="_blank" rel="noopener">adsb.lol</a>
+      (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a>)
+      · secours <a href="https://airplanes.live" target="_blank" rel="noopener">airplanes.live</a>
+    </p>
+  </main>
+
+  <nav class="onglets">
+    <a href="index.html" class="onglet">Carte</a>
+    <a href="historique.html" class="onglet actif">Historique</a>
+  </nav>
+
+  <script src="modeles.js"></script>
+  <script src="commun.js"></script>
+  <script src="historique.js"></script>
+</body>
+</html>

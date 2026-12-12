@@ -1,6 +1,9 @@
 # Workflow TEMPORAIRE : vérifie si les API acceptent les appels depuis un navigateur (CORS).
 name: verif-cors
-on: [push, workflow_dispatch]
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/verif-cors.yml']   # ne tourne qu'une fois, à son arrivée
 jobs:
   verif:
     runs-on: ubuntu-latest
