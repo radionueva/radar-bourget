@@ -1,2 +1,3 @@
-date,heure_paris,immatriculation,indicatif,type,sens
-2026-12-12,15:50,D-COPI,PTN15H,PC24,arrivée
+date,heure_paris,immatriculation,indicatif,type,sens,aeroport,hex,source
+2026-12-12,15:50,D-COPI,PTN15H,PC24,arrivée,,,
+2026-12-12,17:51,CS-CHQ,NJE7MQ,CL35,arrivée,,490d11,radar
