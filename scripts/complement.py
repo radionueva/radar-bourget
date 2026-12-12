@@ -11,7 +11,8 @@ chaque vol. Ce script :
   1. récupère les arrivées et départs du Bourget (LFPB) des 2 derniers jours ;
   2. complète les lignes du journal qui correspondent (même avion, même sens,
      heure proche) avec la provenance (arrivée) ou la destination (départ) ;
-  3. ajoute les mouvements de jets d'affaires que le relevé a ratés ;
+  3. ajoute les mouvements de jets d'affaires que le relevé a ratés (le type
+     de l'avion vient de la base publique tar1090-db, celle d'adsb.lol) ;
   4. met à jour data/aeroports.json (code OACI -> nom de l'aéroport).
 
 Identifiants OpenSky : deux "secrets" GitHub, OPENSKY_CLIENT_ID et
@@ -19,6 +20,9 @@ OPENSKY_CLIENT_SECRET (voir README). Sans eux, le script ne fait rien.
 Aucune bibliothèque à installer : uniquement Python standard.
 """
 
+import csv
+import gzip
+import io
 import json
 import os
 import sys
@@ -41,6 +45,9 @@ PARIS = journal.PARIS
 URL_JETON = "https://auth.opensky-network.org/auth/realms/opensky-network/protocol/openid-connect/token"
 URL_API = "https://opensky-network.org/api"
 URL_AEROPORT_ADSBLOL = "https://api.adsb.lol/api/0/airport/{code}"
+# Base publique des avions (code hexadécimal -> immatriculation, type) :
+# https://github.com/wiedehopf/tar1090-db, utilisée par adsb.lol. ~9 Mo.
+URL_BASE_AVIONS = "https://raw.githubusercontent.com/wiedehopf/tar1090-db/csv/aircraft.csv.gz"
 ENTETES = {"User-Agent": "radar-bourget (projet perso)"}
 NB_JOURS = 2           # on (re)traite hier et avant-hier : OpenSky a parfois du retard
 ECART_RECOUPEMENT_MIN = 60
@@ -80,15 +87,18 @@ def vols_opensky(jeton, sens, aeroport, debut, fin):
                         {"Authorization": f"Bearer {jeton}"}) or []
 
 
-def fiche_avion_opensky(jeton, hexa):
-    """Immatriculation et type d'un avion, d'après la base d'OpenSky."""
-    try:
-        d = requete_json(f"{URL_API}/metadata/aircraft/icao/{hexa}",
-                         {"Authorization": f"Bearer {jeton}"}) or {}
-        return (d.get("registration") or "").upper(), (d.get("typecode") or "").upper()
-    except Exception as e:
-        print(f"  ! fiche avion {hexa} indisponible : {e}")
-        return "", ""
+def charger_base_avions(types_utiles):
+    """Télécharge la base tar1090-db et renvoie {hex: (immatriculation, type)},
+    limitée aux types qui nous intéressent (jets d'affaires) pour rester légère.
+    Format d'une ligne : 4D0212;LX-ICE;GLF6;0001;GULFSTREAM G650;;;"""
+    req = urllib.request.Request(URL_BASE_AVIONS, headers=ENTETES)
+    with urllib.request.urlopen(req, timeout=120) as rep:
+        donnees = gzip.decompress(rep.read()).decode("utf-8", errors="replace")
+    base = {}
+    for ligne in csv.reader(io.StringIO(donnees), delimiter=";"):
+        if len(ligne) >= 3 and ligne[2].upper() in types_utiles:
+            base[ligne[0].lower()] = (ligne[1].upper(), ligne[2].upper())
+    return base
 
 
 def nom_aeroport(code):
@@ -123,9 +133,9 @@ def trouver_ligne(lignes, hexa, indicatif, sens, quand):
     return None
 
 
-def traiter_vol(vol, sens, lignes, jeton, types_jets, fiches):
+def traiter_vol(vol, sens, lignes, types_jets, base_avions):
     """Complète ou ajoute une ligne pour un vol OpenSky. Renvoie 'complété',
-    'ajouté' ou None."""
+    'ajouté' ou None. base_avions : {hex: (immatriculation, type)}."""
     hexa = (vol.get("icao24") or "").lower()
     indicatif = (vol.get("callsign") or "").strip()
     if sens == "arrivée":
@@ -149,15 +159,12 @@ def traiter_vol(vol, sens, lignes, jeton, types_jets, fiches):
         return "complété" if modifie else None
 
     # Mouvement raté par le relevé : on l'ajoute seulement si c'est un jet
-    # d'affaires. Le type vient du journal (avion déjà vu) ou d'OpenSky.
-    if hexa not in fiches:
+    # d'affaires. Le type vient de la base d'avions, ou du journal (avion déjà vu).
+    fiche = base_avions.get(hexa)
+    if not fiche:
         deja_vu = next((l for l in lignes if l["hex"].lower() == hexa and l["type"]), None)
-        if deja_vu:
-            fiches[hexa] = (deja_vu["immatriculation"], deja_vu["type"])
-        else:
-            fiches[hexa] = fiche_avion_opensky(jeton, hexa)
-            time.sleep(1)  # politesse envers l'API
-    immat, type_oaci = fiches[hexa]
+        fiche = (deja_vu["immatriculation"], deja_vu["type"]) if deja_vu else ("", "")
+    immat, type_oaci = fiche
     if type_oaci not in types_jets:
         return None
     lignes.append({
@@ -213,7 +220,13 @@ def main(forcer=False):
     code_aeroport = config["aeroport"].get("code_oaci", "LFPB")
     jeton = jeton_opensky(client_id, client_secret)
     lignes = journal.lire()
-    fiches = {}
+    try:
+        base_avions = charger_base_avions(types_jets)
+        print(f"Base d'avions : {len(base_avions)} jets d'affaires connus.")
+    except Exception as e:
+        # Sans la base, on complète quand même provenances et destinations
+        print(f"  ! base d'avions indisponible ({e}) : pas d'ajout de mouvements cette fois.")
+        base_avions = {}
     bilan = {"complété": 0, "ajouté": 0}
 
     for n in range(NB_JOURS, 0, -1):
@@ -223,7 +236,7 @@ def main(forcer=False):
             vols = vols_opensky(jeton, sens_api, code_aeroport, debut, fin)
             print(f"{jour} · {sens}s OpenSky : {len(vols)} vol(s)")
             for vol in vols:
-                resultat = traiter_vol(vol, sens, lignes, jeton, types_jets, fiches)
+                resultat = traiter_vol(vol, sens, lignes, types_jets, base_avions)
                 if resultat:
                     bilan[resultat] += 1
             time.sleep(1)

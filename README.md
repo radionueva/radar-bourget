@@ -84,7 +84,7 @@ Liste fournie au départ, vérifiée et complétée :
 - **Bombardier** : GLEX (Global Express/6000/6500), GL5T, GL7T, CL30, CL35, CL60, LJ45, LJ60, LJ75
 - **Gulfstream** : GLF4, GLF5 (G550), GLF6 (G650), GA5C (G500), GA6C (G600), GA7C (G700), GA8C (G800), G280, G150, GALX (G200)
 - **Embraer** : E50P (Phenom 100), E55P (Phenom 300), E35L (Legacy 600/650), E545 (Praetor 500), E550 (Praetor 600)
-- **Cessna** : C510, C25A, C25B, C25C (CJ2/CJ3/CJ4), C56X (Excel), C680 (Sovereign), C68A (Latitude), C700 (Longitude), C750 (Citation X)
+- **Cessna** : C510, C525 (CJ/CJ1), C25M (M2), C25A, C25B, C25C (CJ2/CJ3/CJ4), C56X (Excel), C680 (Sovereign), C68A (Latitude), C700 (Longitude), C750 (Citation X)
 - **Autres** : H25B (Hawker 800), PRM1 (Premier), HDJT (HondaJet), SF50 (Vision Jet), PC24 (Pilatus PC-24)
 
 Ta liste de départ était correcte. Le PC-12 (turbopropulseur) n'est volontairement pas inclus.
@@ -116,7 +116,8 @@ retour le soir). Plusieurs observations du même mouvement, à moins de 90 minut
 **Chaque matin** (premier relevé après 6 h), le complément interroge **OpenSky**, qui calcule chaque nuit
 les vols de la veille avec leur aéroport de départ et d'arrivée. Il :
 - ajoute la **provenance** des arrivées et la **destination** des départs d'hier et d'avant-hier ;
-- ajoute les mouvements de jets d'affaires que le relevé a ratés (colonne `source` = `opensky`) ;
+- ajoute les mouvements de jets d'affaires que le relevé a ratés (colonne `source` = `opensky`) ; le type
+  de chaque avion vient de la base publique [tar1090-db](https://github.com/wiedehopf/tar1090-db), celle d'adsb.lol ;
 - remplit `data/aeroports.json` avec le nom des aéroports (base d'adsb.lol).
 
 Pourquoi le lendemain ? Les signaux des avions ne contiennent ni provenance ni destination, et la base

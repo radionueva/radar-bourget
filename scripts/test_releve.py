@@ -110,13 +110,13 @@ class TestComplement(AvecJournalTemporaire):
         types = {t.upper() for t in CONFIG["jets_affaires"]}
         fiches = {"4b1805": ("HB-JGE", "GLEX"), "3c6444": ("D-AIBA", "A319")}
         # Arrivée vue par le relevé à 10:00, OpenSky dit 10:04 depuis Nice
-        r1 = complement.traiter_vol(self.vol(10, 4, depart="LFMN", arrivee="LFPB"), "arrivée", lignes, None, types, fiches)
+        r1 = complement.traiter_vol(self.vol(10, 4, depart="LFMN", arrivee="LFPB"), "arrivée", lignes, types, fiches)
         # Départ raté par le relevé : un Global Express vers Genève -> ajouté
         r2 = complement.traiter_vol(self.vol(15, 0, depart="LFPB", arrivee="LSGG", hexa="4b1805", cs="EXJ15"),
-                                    "départ", lignes, None, types, fiches)
+                                    "départ", lignes, types, fiches)
         # Un avion de ligne : ignoré
         r3 = complement.traiter_vol(self.vol(16, 0, depart="LFPB", arrivee="EDDF", hexa="3c6444"),
-                                    "départ", lignes, None, types, fiches)
+                                    "départ", lignes, types, fiches)
         self.assertEqual((r1, r2, r3), ("complété", "ajouté", None))
         journal.ecrire(lignes)
         relu = journal.lire()
@@ -129,9 +129,16 @@ class TestComplement(AvecJournalTemporaire):
             "2026-07-01,15:50,D-COPI,PTN15H,PC24,arrivée\n", encoding="utf-8")
         lignes = journal.lire()
         r = complement.traiter_vol(self.vol(15, 55, depart="EDDM", hexa="3d0001", cs="PTN15H"),
-                                   "arrivée", lignes, None, set(), {})
+                                   "arrivée", lignes, set(), {})
         self.assertEqual(r, "complété")
         self.assertEqual((lignes[0]["aeroport"], lignes[0]["hex"]), ("EDDM", "3d0001"))
+
+    def test_avion_absent_de_la_base_ignore(self):
+        types = {t.upper() for t in CONFIG["jets_affaires"]}
+        lignes = []
+        r = complement.traiter_vol(self.vol(9, 0, arrivee="LSGG", hexa="ffffff"), "départ", lignes, types, {})
+        self.assertIsNone(r)
+        self.assertEqual(lignes, [])
 
     def test_bornes_jour_paris(self):
         from datetime import date

@@ -48,6 +48,8 @@ const MODELES = {
 
   // --- Cessna / Textron (États-Unis) ---
   C510: { constructeur: "Cessna", nom: "Citation Mustang", autonomie_km: 2100, passagers: "4 à 5", service: 2006 },
+  C525: { constructeur: "Cessna", nom: "CitationJet / CJ1", autonomie_km: 2400, passagers: "4 à 5", service: 1993 },
+  C25M: { constructeur: "Cessna", nom: "Citation M2", autonomie_km: 2600, passagers: "4 à 7", service: 2013 },
   C25A: { constructeur: "Cessna", nom: "Citation CJ2", autonomie_km: 2800, passagers: "6 à 7", service: 2000 },
   C25B: { constructeur: "Cessna", nom: "Citation CJ3", autonomie_km: 3800, passagers: "6 à 9", service: 2004 },
   C25C: { constructeur: "Cessna", nom: "Citation CJ4", autonomie_km: 4000, passagers: "7 à 9", service: 2010 },
