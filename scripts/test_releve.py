@@ -1,32 +1,31 @@
 #!/usr/bin/env python3
-"""Tests simples du relevé : python3 scripts/test_releve.py
-(aucun appel réseau : on fabrique de faux avions)."""
+"""Tests du relevé et du complément : python3 scripts/test_releve.py
+(aucun appel réseau : on fabrique de faux avions et de faux vols OpenSky)."""
 
-import csv
 import json
 import sys
 import tempfile
 import unittest
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import complement  # noqa: E402
+import journal  # noqa: E402
 import releve  # noqa: E402
 
 CONFIG = json.loads(releve.FICHIER_CONFIG.read_text(encoding="utf-8"))
+P = journal.PARIS
 
 
-def avion(lat, lon, alt, t="FA7X", rate=0, r="F-HABC", hexa="39abcd"):
-    return {"hex": hexa, "r": r, "t": t, "lat": lat, "lon": lon,
+def avion(lat, lon, alt, t="FA7X", rate=0, r="F-HABC", hexa="39abcd", track=None):
+    return {"hex": hexa, "r": r, "t": t, "lat": lat, "lon": lon, "track": track,
             "alt_baro": alt, "baro_rate": rate, "flight": "TEST1   "}
 
 
 class TestRegle(unittest.TestCase):
-    def test_au_sol_au_bourget(self):
-        self.assertEqual(releve.est_mouvement_bourget(avion(48.966, 2.437, "ground"), CONFIG), "au sol")
-
-    def test_au_sol_a_roissy_ignore(self):
-        self.assertIsNone(releve.est_mouvement_bourget(avion(49.009, 2.548, "ground"), CONFIG))
+    def test_au_sol_non_note(self):
+        self.assertIsNone(releve.est_mouvement_bourget(avion(48.966, 2.437, "ground"), CONFIG))
 
     def test_arrivee_finale_est_du_bourget(self):
         # 3 km à l'est du Bourget, 900 ft, en descente
@@ -35,15 +34,21 @@ class TestRegle(unittest.TestCase):
     def test_depart_ouest(self):
         self.assertEqual(releve.est_mouvement_bourget(avion(48.963, 2.405, 1200, rate=1500), CONFIG), "départ")
 
+    def test_palier_vers_le_bourget(self):
+        # À l'est, en palier, cap ouest (270°) : il va vers le Bourget
+        self.assertEqual(releve.est_mouvement_bourget(avion(48.972, 2.482, 1500, track=268), CONFIG), "arrivée")
+
+    def test_palier_en_s_eloignant(self):
+        self.assertEqual(releve.est_mouvement_bourget(avion(48.972, 2.482, 1500, track=85), CONFIG), "départ")
+
     def test_approche_roissy_au_nord_du_bourget_ignoree(self):
-        # Sur l'axe des pistes sud de Roissy, à la verticale nord du Bourget
         self.assertIsNone(releve.est_mouvement_bourget(avion(48.992, 2.440, 1100, rate=-700), CONFIG))
 
     def test_trop_haut(self):
-        self.assertIsNone(releve.est_mouvement_bourget(avion(48.97, 2.44, 5000), CONFIG))
+        self.assertIsNone(releve.est_mouvement_bourget(avion(48.97, 2.44, 5000, rate=-700), CONFIG))
 
     def test_pas_un_jet_affaires(self):
-        self.assertIsNone(releve.est_mouvement_bourget(avion(48.966, 2.437, "ground", t="A320"), CONFIG))
+        self.assertIsNone(releve.est_mouvement_bourget(avion(48.972, 2.482, 900, t="A320", rate=-700), CONFIG))
 
     def test_bourget_hors_couloir(self):
         aero = CONFIG["aeroport"]
@@ -51,33 +56,94 @@ class TestRegle(unittest.TestCase):
         self.assertGreater(ecart, CONFIG["journal"]["couloir_roissy"]["demi_largeur_km"])
 
 
-class TestDoublons(unittest.TestCase):
+class AvecJournalTemporaire(unittest.TestCase):
     def setUp(self):
         self.dossier = tempfile.TemporaryDirectory()
-        releve.FICHIER_CSV = Path(self.dossier.name) / "mouvements.csv"
+        journal.FICHIER_CSV = Path(self.dossier.name) / "mouvements.csv"
+        complement.FICHIER_AEROPORTS = Path(self.dossier.name) / "aeroports.json"
+        complement.FICHIER_DERNIER = Path(self.dossier.name) / "dernier.txt"
 
     def tearDown(self):
         self.dossier.cleanup()
 
-    def lancer(self, avions, quand):
+    def lancer(self, avions, h, m, jour=1):
         releve.telecharger_avions = lambda config: (avions, "test")
-        return releve.releve_unique(CONFIG, quand)
+        return releve.releve_unique(CONFIG, datetime(2026, 7, jour, h, m, tzinfo=P))
 
-    def test_une_fois_par_jour(self):
-        a = [avion(48.966, 2.437, "ground")]
-        self.assertEqual(self.lancer(a, datetime(2026, 7, 1, 10, 0, tzinfo=releve.PARIS)), 1)
-        self.assertEqual(self.lancer(a, datetime(2026, 7, 1, 18, 0, tzinfo=releve.PARIS)), 0)
-        self.assertEqual(self.lancer(a, datetime(2026, 7, 2, 9, 0, tzinfo=releve.PARIS)), 1)
-        with releve.FICHIER_CSV.open(encoding="utf-8") as f:
-            lignes = list(csv.DictReader(f))
-        self.assertEqual([l["date"] for l in lignes], ["2026-07-01", "2026-07-02"])
+
+class TestJournal(AvecJournalTemporaire):
+    def test_arrivee_puis_depart_puis_retour(self):
+        arrivee = [avion(48.972, 2.482, 900, rate=-700)]
+        depart = [avion(48.963, 2.405, 1200, rate=1500)]
+        self.assertEqual(self.lancer(arrivee, 10, 0), 1)
+        self.assertEqual(self.lancer(arrivee, 10, 1), 0)   # même approche, vue à nouveau
+        self.assertEqual(self.lancer(depart, 14, 0), 1)    # décollage : noté aussi
+        self.assertEqual(self.lancer(arrivee, 19, 30), 1)  # retour le soir : nouvelle arrivée
+        sens = [l["sens"] for l in journal.lire()]
+        self.assertEqual(sens, ["arrivée", "départ", "arrivée"])
+
+    def test_ancien_format_relu_et_converti(self):
+        journal.FICHIER_CSV.write_text(
+            "date,heure_paris,immatriculation,indicatif,type,sens\n"
+            "2026-07-01,08:00,D-COPI,PTN15H,PC24,arrivée\n", encoding="utf-8")
+        self.lancer([avion(48.963, 2.405, 1200, rate=1500)], 12, 0)
+        texte = journal.FICHIER_CSV.read_text(encoding="utf-8").splitlines()
+        self.assertEqual(texte[0], ",".join(journal.COLONNES))
+        self.assertTrue(texte[1].startswith("2026-07-01,08:00,D-COPI,PTN15H,PC24,arrivée,,,"))
 
     def test_heure_paris_ete_hiver(self):
-        from datetime import timezone
-        ete = datetime(2026, 7, 1, 8, 0, tzinfo=timezone.utc).astimezone(releve.PARIS)
-        hiver = datetime(2026, 12, 1, 8, 0, tzinfo=timezone.utc).astimezone(releve.PARIS)
+        ete = datetime(2026, 7, 1, 8, 0, tzinfo=timezone.utc).astimezone(P)
+        hiver = datetime(2026, 12, 1, 8, 0, tzinfo=timezone.utc).astimezone(P)
         self.assertEqual(ete.strftime("%H:%M"), "10:00")
         self.assertEqual(hiver.strftime("%H:%M"), "09:00")
+
+
+class TestComplement(AvecJournalTemporaire):
+    def vol(self, h, m, depart=None, arrivee=None, hexa="39abcd", cs="TEST1"):
+        t = int(datetime(2026, 7, 1, h, m, tzinfo=P).timestamp())
+        return {"icao24": hexa, "callsign": cs + "   ", "firstSeen": t, "lastSeen": t,
+                "estDepartureAirport": depart, "estArrivalAirport": arrivee}
+
+    def test_complete_et_ajoute(self):
+        self.lancer([avion(48.972, 2.482, 900, rate=-700)], 10, 0)
+        lignes = journal.lire()
+        types = {t.upper() for t in CONFIG["jets_affaires"]}
+        fiches = {"4b1805": ("HB-JGE", "GLEX"), "3c6444": ("D-AIBA", "A319")}
+        # Arrivée vue par le relevé à 10:00, OpenSky dit 10:04 depuis Nice
+        r1 = complement.traiter_vol(self.vol(10, 4, depart="LFMN", arrivee="LFPB"), "arrivée", lignes, None, types, fiches)
+        # Départ raté par le relevé : un Global Express vers Genève -> ajouté
+        r2 = complement.traiter_vol(self.vol(15, 0, depart="LFPB", arrivee="LSGG", hexa="4b1805", cs="EXJ15"),
+                                    "départ", lignes, None, types, fiches)
+        # Un avion de ligne : ignoré
+        r3 = complement.traiter_vol(self.vol(16, 0, depart="LFPB", arrivee="EDDF", hexa="3c6444"),
+                                    "départ", lignes, None, types, fiches)
+        self.assertEqual((r1, r2, r3), ("complété", "ajouté", None))
+        journal.ecrire(lignes)
+        relu = journal.lire()
+        self.assertEqual([(l["immatriculation"], l["sens"], l["aeroport"], l["source"]) for l in relu],
+                         [("F-HABC", "arrivée", "LFMN", "radar"), ("HB-JGE", "départ", "LSGG", "opensky")])
+
+    def test_recoupement_par_indicatif_pour_les_anciennes_lignes(self):
+        journal.FICHIER_CSV.write_text(
+            "date,heure_paris,immatriculation,indicatif,type,sens\n"
+            "2026-07-01,15:50,D-COPI,PTN15H,PC24,arrivée\n", encoding="utf-8")
+        lignes = journal.lire()
+        r = complement.traiter_vol(self.vol(15, 55, depart="EDDM", hexa="3d0001", cs="PTN15H"),
+                                   "arrivée", lignes, None, set(), {})
+        self.assertEqual(r, "complété")
+        self.assertEqual((lignes[0]["aeroport"], lignes[0]["hex"]), ("EDDM", "3d0001"))
+
+    def test_bornes_jour_paris(self):
+        from datetime import date
+        debut, fin = complement.bornes_jour_paris(date(2026, 12, 12))
+        self.assertEqual(datetime.fromtimestamp(debut, timezone.utc).strftime("%d %H:%M"), "11 23:00")
+        self.assertEqual(fin - debut, 86399)
+
+    def test_sans_identifiants_rien_a_faire(self):
+        import os
+        os.environ.pop("OPENSKY_CLIENT_ID", None)
+        complement.main(forcer=True)  # ne doit pas planter ni écrire
+        self.assertFalse(complement.FICHIER_DERNIER.exists())
 
 
 if __name__ == "__main__":

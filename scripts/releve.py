@@ -7,19 +7,20 @@ Lancé toutes les 15 minutes par GitHub Actions (.github/workflows/releve.yml).
 une fois par minute) pour ne pas rater les atterrissages, qui ne restent
 que quelques minutes à basse altitude.
 
-Un avion est noté dans data/mouvements.csv si :
+Un mouvement (arrivée ou départ) est noté dans data/mouvements.csv si :
   - c'est un jet d'affaires (code type dans la liste de config.json),
-  - ET il est près du Bourget :
-       * au sol à moins de 2 km de l'aéroport,
-       * ou en vol, à moins de 4 km et sous 2 000 ft,
+  - ET il vole bas près du Bourget (moins de 4 km, sous 2 000 ft),
   - ET il n'est pas dans le couloir d'approche des pistes sud de Roissy
     (Roissy n'est qu'à 10 km : sans ce test, on noterait ses avions).
-Chaque immatriculation n'est notée qu'une fois par jour (heure de Paris).
+Arrivée ou départ : d'après la vitesse verticale (descend / monte), ou, en
+palier, selon que l'avion se dirige vers le Bourget ou s'en éloigne.
+Un avion peut être noté plusieurs fois par jour (aller-retour) ; plusieurs
+observations du même mouvement ne comptent qu'une fois.
+La provenance / destination est ajoutée la nuit suivante (complement.py).
 
 Aucune bibliothèque à installer : uniquement Python standard.
 """
 
-import csv
 import json
 import math
 import os
@@ -30,10 +31,10 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import journal
+
 RACINE = Path(__file__).resolve().parent.parent
 FICHIER_CONFIG = RACINE / "config.json"
-FICHIER_CSV = RACINE / "data" / "mouvements.csv"
-COLONNES = ["date", "heure_paris", "immatriculation", "indicatif", "type", "sens"]
 PARIS = ZoneInfo("Europe/Paris")
 
 # Sources, dans l'ordre d'essai. airplanes.live = secours : 1 requête/s max
@@ -73,12 +74,22 @@ def ecart_axe_km(lat, lon, axe):
     return abs(x * dy - y * dx)
 
 
+def cap_vers(lat1, lon1, lat2, lon2):
+    """Cap (degrés, 0 = nord) pour aller du point 1 au point 2."""
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    dl = math.radians(lon2 - lon1)
+    y = math.sin(dl) * math.cos(p2)
+    x = math.cos(p1) * math.sin(p2) - math.sin(p1) * math.cos(p2) * math.cos(dl)
+    return math.degrees(math.atan2(y, x)) % 360
+
+
 # ---------------------------------------------------------------------------
 #  Règle "c'est un mouvement du Bourget"
 # ---------------------------------------------------------------------------
 def est_mouvement_bourget(avion, config):
-    """Renvoie le sens ('au sol', 'arrivée', 'départ', 'en vol') si l'avion
-    doit être noté, sinon None."""
+    """Renvoie 'arrivée' ou 'départ' si l'avion doit être noté, sinon None.
+    Les avions au sol ne sont pas notés : impossible de savoir s'ils
+    viennent d'arriver ou vont partir (le complément de nuit les rattrape)."""
     types = {t.upper() for t in config["jets_affaires"]}
     if str(avion.get("t", "")).upper() not in types:
         return None
@@ -91,10 +102,7 @@ def est_mouvement_bourget(avion, config):
     d = distance_km(aero["lat"], aero["lon"], lat, lon)
     alt = avion.get("alt_baro")
 
-    if alt == "ground":
-        return "au sol" if d <= regle["rayon_sol_km"] else None
-
-    if not isinstance(alt, (int, float)):
+    if not isinstance(alt, (int, float)):  # "ground" (au sol) ou inconnu
         return None
     if d > regle["rayon_vol_km"] or alt > regle["altitude_max_ft"]:
         return None
@@ -106,29 +114,13 @@ def est_mouvement_bourget(avion, config):
         return "arrivée"
     if vario >= 300:
         return "départ"
-    return "en vol"
-
-
-# ---------------------------------------------------------------------------
-#  Fichier CSV
-# ---------------------------------------------------------------------------
-def lire_deja_notes(date_du_jour):
-    """Ensemble des immatriculations déjà notées aujourd'hui."""
-    if not FICHIER_CSV.exists():
-        return set()
-    with FICHIER_CSV.open(newline="", encoding="utf-8") as f:
-        return {ligne["immatriculation"] for ligne in csv.DictReader(f)
-                if ligne["date"] == date_du_jour}
-
-
-def ajouter_lignes(lignes):
-    FICHIER_CSV.parent.mkdir(parents=True, exist_ok=True)
-    nouveau = not FICHIER_CSV.exists()
-    with FICHIER_CSV.open("a", newline="", encoding="utf-8") as f:
-        ecrivain = csv.DictWriter(f, fieldnames=COLONNES)
-        if nouveau:
-            ecrivain.writeheader()
-        ecrivain.writerows(lignes)
+    # En palier : l'avion se dirige-t-il vers le Bourget ?
+    cap = avion.get("track")
+    if cap is None:
+        return None
+    vers_bourget = cap_vers(lat, lon, aero["lat"], aero["lon"])
+    ecart = abs((cap - vers_bourget + 180) % 360 - 180)  # 0 = pile vers le Bourget
+    return "arrivée" if ecart < 90 else "départ"
 
 
 # ---------------------------------------------------------------------------
@@ -155,29 +147,33 @@ def telecharger_avions(config):
 def releve_unique(config, maintenant=None):
     """Un passage : interroge l'API et ajoute les nouveaux mouvements."""
     avions, source = telecharger_avions(config)
-    maintenant = maintenant or datetime.now(PARIS)
-    date = maintenant.strftime("%Y-%m-%d")
-    deja = lire_deja_notes(date)
+    maintenant = (maintenant or datetime.now(PARIS)).replace(second=0, microsecond=0)
+    lignes = journal.lire()
     nouvelles = []
     for avion in avions:
         sens = est_mouvement_bourget(avion, config)
         if not sens:
             continue
-        # Clé du jour : l'immatriculation, ou à défaut le code hexadécimal
-        immat = (avion.get("r") or f"hex:{avion.get('hex', '?')}").strip().upper()
-        if immat in deja:
-            continue
-        deja.add(immat)
-        nouvelles.append({
-            "date": date,
+        hexa = str(avion.get("hex", "")).lower()
+        # L'immatriculation, ou à défaut le code hexadécimal
+        immat = (avion.get("r") or f"hex:{hexa}").strip().upper()
+        if journal.trouver(lignes, immat, hexa, sens, maintenant):
+            continue  # même mouvement déjà noté
+        ligne = {
+            "date": maintenant.strftime("%Y-%m-%d"),
             "heure_paris": maintenant.strftime("%H:%M"),
             "immatriculation": immat,
             "indicatif": (avion.get("flight") or "").strip(),
             "type": str(avion.get("t", "")).upper(),
             "sens": sens,
-        })
+            "aeroport": "",
+            "hex": hexa,
+            "source": "radar",
+        }
+        lignes.append(ligne)
+        nouvelles.append(ligne)
     if nouvelles:
-        ajouter_lignes(nouvelles)
+        journal.ecrire(lignes)
     print(f"{maintenant:%H:%M:%S} · {source or 'aucune source'} · "
           f"{len(avions)} avion(s) dans la zone · {len(nouvelles)} nouveau(x)")
     for l in nouvelles:
