@@ -4,7 +4,7 @@ Petite appli web perso pour suivre l'aviation d'affaires autour de l'aéroport d
 Paris–Le Bourget (LFPB), pensée pour l'iPhone.
 
 **Adresse de l'appli :** https://radionueva.github.io/radar-bourget/
-(une fois GitHub Pages activé, voir plus bas)
+(une fois GitHub Pages **et le relais Vercel** activés, voir « Mise en route »)
 
 Astuce iPhone : ouvrir l'adresse dans Safari, bouton Partager, puis
 **« Sur l'écran d'accueil »**. L'appli s'ouvre alors en plein écran, comme une vraie appli.
@@ -41,7 +41,7 @@ quand elle n'est pas à l'écran, ce qui économise la batterie et ménage l'API
 | `scripts/releve.py` | Le programme du relevé automatique. |
 | `scripts/test_releve.py` | Les tests du relevé. |
 | `.github/workflows/releve.yml` | La tâche planifiée qui lance le relevé toutes les 15 minutes. |
-| `api/avions.js` | Relais Vercel **optionnel**, voir « Si la carte reste vide ». |
+| `api/avions.js` | Le relais Vercel, indispensable à la carte (voir « Pourquoi un relais »). |
 | `vendor/` | Leaflet, la bibliothèque libre qui affiche la carte (copiée ici pour ne dépendre de personne). |
 
 ---
@@ -62,7 +62,7 @@ après le dernier élément d'une liste. En cas d'erreur, la carte affiche « Er
   "rayons_proposes_nm": [10, 25, 50],
 ```
 - `rayon_nm_defaut` : le rayon au premier lancement (en milles nautiques).
-- `rayons_proposes_nm` : les rayons que le bouton fait défiler (250 au maximum).
+- `rayons_proposes_nm` : les rayons que le bouton fait défiler (100 au maximum, limite du relais).
 - `rafraichissement_s` : délai entre deux mises à jour. **Ne pas descendre sous 10 s** par respect pour l'API gratuite.
 
 Le téléphone garde en mémoire le dernier rayon choisi avec le bouton.
@@ -133,28 +133,50 @@ Le sens du mouvement est déduit de la vitesse verticale : **arrivée** (descend
   par le nord-est (piste 21) peut passer dans le couloir Roissy : l'avion est alors noté plus tard, une fois au sol.
 - **Un seul passage par avion et par jour** : un aller-retour dans la journée ne compte qu'une fois.
 - **API gratuites sans garantie** : adsb.lol annonce qu'une clé (obtenue en hébergeant un récepteur)
-  pourrait devenir obligatoire un jour. airplanes.live est réservé à un usage non commercial.
-- **Appels depuis le navigateur (CORS)** : voir la section suivante.
+  pourrait devenir obligatoire un jour. Ses limites de requêtes ne sont pas chiffrées (« selon la charge »).
+- **Secours airplanes.live** : en décembre 2026, son API **exige une clé**. Sans clé, l'appli fonctionne
+  avec adsb.lol seul ; si adsb.lol tombe, la carte et le journal attendent son retour.
+  Usage non commercial uniquement.
+- **Vercel gratuit (plan Hobby)** : largement suffisant pour un usage perso (une requête toutes les 15 s
+  par écran ouvert), réservé à un usage non commercial.
 
-## Si la carte reste vide (« Pas de données »)
+## Pourquoi un relais (vérifié)
 
-Le navigateur appelle les API directement. Si une API refuse les appels venant d'un site web
-(blocage « CORS »), on passe par un petit relais gratuit sur Vercel :
-1. Créer un compte gratuit sur vercel.com avec son compte GitHub.
-2. « Add New… » → « Project » → importer `radar-bourget` → « Deploy » (aucun réglage à changer).
-3. Dans `config.json`, mettre l'adresse obtenue :
-   `"relais": "https://radar-bourget.vercel.app/api/avions"` (adapter le nom).
+J'ai testé les deux API depuis les serveurs de GitHub, en me faisant passer pour une page web :
+- **adsb.lol** répond, mais **sans l'autorisation « CORS »** : Safari refuse alors de transmettre la
+  réponse à une page web. GitHub Pages ne peut donc pas appeler adsb.lol directement.
+- **airplanes.live** autorise les pages web, mais **demande maintenant une clé API**.
 
-Le relais n'est pas nécessaire pour le journal, qui tourne sur les serveurs de GitHub.
+Le relais est une minuscule fonction (le fichier `api/avions.js`) hébergée gratuitement par Vercel :
+le téléphone lui demande les avions, elle interroge adsb.lol puis renvoie la réponse.
+Elle garde aussi la réponse 10 s en mémoire, ce qui ménage l'API.
+Le journal, lui, n'a pas besoin du relais : il tourne sur les serveurs de GitHub, où le CORS ne s'applique pas.
+
+Si la carte affiche « Relais non configuré », c'est que le champ `relais` de `config.json` est vide.
+
+## Mise en route (réglages à faire une seule fois)
+
+Voir aussi le récapitulatif en fin de conversation. Ordre conseillé :
+1. **Fusionner** la branche de travail dans `main` (via une « pull request »).
+2. **GitHub Pages** : Settings → Pages → Source « Deploy from a branch » → Branch `main`, dossier `/ (root)` → Save.
+3. **Droits d'écriture du relevé** : Settings → Actions → General → Workflow permissions →
+   « Read and write permissions » → Save.
+4. **Relais Vercel** : sur vercel.com, se connecter avec GitHub → Add New… → Project → importer
+   `radar-bourget` → Deploy (aucun réglage à changer). Noter l'adresse obtenue, par exemple `https://radar-bourget.vercel.app`.
+5. Dans `config.json` sur GitHub, mettre : `"relais": "https://radar-bourget.vercel.app/api/avions"` (adapter le nom).
+6. Onglet **Actions** → « Relevé » → **Run workflow** pour lancer un premier relevé à la main.
+7. *(Facultatif)* Clé airplanes.live pour le secours : la ranger dans Vercel (Settings → Environment
+   Variables → `AIRPLANES_LIVE_KEY`) **et** dans GitHub (Settings → Secrets and variables → Actions →
+   New repository secret → `AIRPLANES_LIVE_KEY`). Jamais dans un fichier du dépôt.
 
 ---
 
 ## Respect des sources
 
 - Données avions : **[adsb.lol](https://adsb.lol)**, sous licence
-  **[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)**. Secours :
-  **[airplanes.live](https://airplanes.live)** (une requête par seconde au maximum ; l'appli en fait
-  au plus une toutes les 15 s, et le relevé une par minute).
+  **[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)**. Secours facultatif :
+  **[airplanes.live](https://airplanes.live)** (une requête par seconde au maximum ; le relais en fait
+  au plus une toutes les 15 s par écran, et le relevé une par minute).
 - Le journal `data/mouvements.csv` est dérivé de ces données : il reste sous licence ODbL.
 - Fond de carte : © OpenStreetMap contributors, © CARTO. Affichage : Leaflet (licence BSD).
 

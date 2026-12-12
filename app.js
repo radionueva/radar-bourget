@@ -5,17 +5,16 @@
 //  du Bourget et on met à jour les icônes.
 // =====================================================================
 
-// Sources de données, dans l'ordre d'essai. Les deux API ont le même
-// format de réponse (format "readsb" : une liste "ac" d'avions).
-const SOURCES = [
-  { nom: "adsb.lol",       url: (lat, lon, nm) => `https://api.adsb.lol/v2/point/${lat}/${lon}/${nm}` },
-  // airplanes.live : maximum 1 requête par seconde. On ne l'appelle
-  // qu'en secours, au plus une fois toutes les 15 s : très en dessous.
-  { nom: "airplanes.live", url: (lat, lon, nm) => `https://api.airplanes.live/v2/point/${lat}/${lon}/${nm}` },
-];
-
-// Si la source principale tombe en panne, on reste sur le secours
-// pendant 5 minutes avant de la réessayer (pour ne pas la solliciter).
+// Comment on obtient les avions :
+//  1. par le RELAIS (adresse dans config.json, champ "relais") : c'est le
+//     chemin normal. adsb.lol n'autorise pas les appels venant directement
+//     d'une page web (pas d'en-tête CORS, vérifié en décembre 2026) ; le
+//     relais fait l'appel à notre place, puis passe à airplanes.live
+//     (secours, clé API nécessaire) si adsb.lol ne répond pas ;
+//  2. en direct sur adsb.lol, au cas où ils autoriseraient un jour les
+//     appels depuis le navigateur. Après un échec, on ne réessaie pas
+//     cette voie avant 5 minutes.
+const ADSB_LOL = (lat, lon, nm) => `https://api.adsb.lol/v2/point/${lat}/${lon}/${nm}`;
 const PAUSE_APRES_PANNE_MS = 5 * 60 * 1000;
 
 let config;                 // contenu de config.json
@@ -27,7 +26,7 @@ let rayonNm;                // rayon de recherche en milles nautiques
 let minuterie = null;       // la minuterie de rafraîchissement
 let avionSelectionne = null;// code "hex" de l'avion touché
 let derniersAvions = [];    // dernière liste reçue
-let panneSourcePrincipale = 0; // heure de la dernière panne d'adsb.lol
+let panneDirect = 0;        // heure du dernier échec de l'appel direct
 const marqueurs = new Map();   // hex -> icône sur la carte
 
 // ---------------------------------------------------------------------
@@ -100,36 +99,33 @@ async function rafraichir() {
     const heure = new Date().toLocaleTimeString("fr-FR");
     afficherEtat(`Mis à jour à ${heure} · ${source}`);
   } catch (e) {
-    afficherEtat("Pas de données pour l'instant (nouvel essai dans " +
-                 config.carte.rafraichissement_s + " s)", true);
+    afficherEtat(config.relais
+      ? "Pas de données pour l'instant (nouvel essai dans " + config.carte.rafraichissement_s + " s)"
+      : "Relais non configuré : voir le README", true);
   }
 }
 
-// Essaie le relais (s'il est réglé), puis adsb.lol, puis airplanes.live.
+// Essaie le relais (s'il est réglé), puis l'appel direct à adsb.lol.
 async function telechargerAvions() {
   const { lat, lon } = config.aeroport;
-  const essais = [];
   if (config.relais) {
-    essais.push({ nom: "relais", url: `${config.relais}?lat=${lat}&lon=${lon}&rayon=${rayonNm}` });
-  }
-  const principaleEnPanne = Date.now() - panneSourcePrincipale < PAUSE_APRES_PANNE_MS;
-  SOURCES.forEach((s, i) => {
-    if (i === 0 && principaleEnPanne) return; // on la laisse se reposer
-    essais.push({ nom: s.nom, url: s.url(lat, lon, rayonNm) });
-  });
-  if (principaleEnPanne) essais.push({ nom: SOURCES[0].nom, url: SOURCES[0].url(lat, lon, rayonNm) });
-
-  for (const essai of essais) {
     try {
-      const donnees = await telechargerJson(essai.url);
-      // Le relais indique lui-même la source qu'il a utilisée
-      return { avions: donnees.ac || [], source: donnees.source || essai.nom };
+      const d = await telechargerJson(`${config.relais}?lat=${lat}&lon=${lon}&rayon=${rayonNm}`);
+      return { avions: d.ac || [], source: d.source || "relais" }; // le relais dit quelle API il a utilisée
     } catch (e) {
-      console.warn("Échec", essai.nom, e);
-      if (essai.nom === SOURCES[0].nom) panneSourcePrincipale = Date.now();
+      console.warn("Relais indisponible", e);
     }
   }
-  throw new Error("Aucune source disponible");
+  if (Date.now() - panneDirect > PAUSE_APRES_PANNE_MS) {
+    try {
+      const d = await telechargerJson(ADSB_LOL(lat, lon, rayonNm));
+      return { avions: d.ac || [], source: "adsb.lol" };
+    } catch (e) {
+      console.warn("Appel direct refusé (CORS probable)", e);
+      panneDirect = Date.now();
+    }
+  }
+  throw new Error(config.relais ? "Aucune source disponible" : "Relais non configuré");
 }
 
 // Téléchargement avec délai maximum de 10 s

@@ -22,6 +22,7 @@ Aucune bibliothèque à installer : uniquement Python standard.
 import csv
 import json
 import math
+import os
 import sys
 import time
 import urllib.request
@@ -35,8 +36,11 @@ FICHIER_CSV = RACINE / "data" / "mouvements.csv"
 COLONNES = ["date", "heure_paris", "immatriculation", "indicatif", "type", "sens"]
 PARIS = ZoneInfo("Europe/Paris")
 
-# Sources, dans l'ordre d'essai (airplanes.live = secours, 1 requête/s max :
-# on l'appelle au plus une fois par minute).
+# Sources, dans l'ordre d'essai. airplanes.live = secours : 1 requête/s max
+# (on l'appelle au plus une fois par minute) et une clé API est exigée.
+# La clé se range dans un "secret" GitHub nommé AIRPLANES_LIVE_KEY ; sans
+# clé, le secours est sauté.
+CLE_AIRPLANES_LIVE = os.environ.get("AIRPLANES_LIVE_KEY", "")
 SOURCES = [
     ("adsb.lol", "https://api.adsb.lol/v2/point/{lat}/{lon}/{nm}"),
     ("airplanes.live", "https://api.airplanes.live/v2/point/{lat}/{lon}/{nm}"),
@@ -134,8 +138,13 @@ def telecharger_avions(config):
     aero = config["aeroport"]
     for nom, modele_url in SOURCES:
         url = modele_url.format(lat=aero["lat"], lon=aero["lon"], nm=RAYON_REQUETE_NM)
+        entetes = {"User-Agent": "radar-bourget (projet perso)"}
+        if nom == "airplanes.live":
+            if not CLE_AIRPLANES_LIVE:
+                continue
+            entetes["X-API-Key"] = CLE_AIRPLANES_LIVE
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "radar-bourget (projet perso)"})
+            req = urllib.request.Request(url, headers=entetes)
             with urllib.request.urlopen(req, timeout=20) as rep:
                 return json.load(rep).get("ac") or [], nom
         except Exception as e:  # réseau, quota, panne…

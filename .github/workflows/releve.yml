@@ -30,6 +30,9 @@ jobs:
 
       - name: Relevé (10 passages, un par minute)
         run: python3 scripts/releve.py
+        env:
+          # Facultatif : clé du secours airplanes.live (Settings > Secrets and variables > Actions)
+          AIRPLANES_LIVE_KEY: ${{ secrets.AIRPLANES_LIVE_KEY }}
 
       - name: Enregistrer le journal s'il a changé
         run: |

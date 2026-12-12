@@ -16,7 +16,7 @@
   },
 
   "relais": "",
-  "_aide_relais": "Laisser vide pour appeler les API directement depuis le téléphone. Si un relais Vercel est installé, mettre son adresse, par exemple https://radar-bourget.vercel.app/api/avions",
+  "_aide_relais": "Adresse du relais Vercel (obligatoire pour la carte, voir README), par exemple https://radar-bourget.vercel.app/api/avions",
 
   "jets_affaires": [
     "FA7X", "FA8X", "FA6X", "FA50", "F900", "F2TH", "F2TS",
