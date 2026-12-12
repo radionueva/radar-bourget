@@ -20,7 +20,7 @@ Astuce iPhone : ouvrir l'adresse dans Safari, bouton Partager, puis
 | Bouton **25 NM** | Change le rayon : 10, 25 puis 50 milles nautiques (1 NM = 1,852 km). |
 | Bouton **◎** | Recentre la carte sur Le Bourget. |
 | Toucher un avion | Immatriculation, indicatif, type, altitude, vitesse, distance au Bourget, et fiche du modèle (constructeur, autonomie, passagers, mise en service). |
-| **Historique** | Passages du jour, des 7 derniers jours, et top des modèles du mois. |
+| **Historique** | Arrivées (← provenance) et départs (→ destination) du jour et de la veille, bilan des 7 derniers jours, top des modèles et des provenances/destinations du mois. |
 
 L'appli retient tes choix (filtre et rayon) sur le téléphone. Elle se met en pause
 quand elle n'est pas à l'écran, ce qui économise la batterie et ménage l'API.
@@ -38,9 +38,12 @@ quand elle n'est pas à l'écran, ce qui économise la batterie et ménage l'API
 | `style.css` | Les couleurs et la mise en page (mode sombre). |
 | `commun.js` | Petites fonctions partagées. |
 | `data/mouvements.csv` | Le journal, rempli automatiquement. Il s'ouvre dans Excel ou Numbers. |
-| `scripts/releve.py` | Le programme du relevé automatique. |
+| `data/aeroports.json` | Noms des aéroports de provenance/destination, rempli automatiquement. |
+| `scripts/releve.py` | Le programme du relevé automatique (arrivées et départs). |
+| `scripts/complement.py` | Le complément du matin : provenances, destinations et mouvements manqués (OpenSky). |
+| `scripts/journal.py` | Lecture et écriture du journal (partagé par les deux programmes). |
 | `scripts/test_releve.py` | Les tests du relevé. |
-| `.github/workflows/releve.yml` | La tâche planifiée qui lance le relevé toutes les 15 minutes. |
+| `.github/workflows/releve.yml` | La tâche planifiée qui lance le relevé toutes les 15 minutes (et le complément une fois par jour). |
 | `api/avions.js` | Le relais Vercel, indispensable à la carte (voir « Pourquoi un relais »). |
 | `vendor/` | Leaflet, la bibliothèque libre qui affiche la carte (copiée ici pour ne dépendre de personne). |
 
@@ -95,12 +98,47 @@ Les valeurs sont **indicatives** (chiffres publics des constructeurs, arrondis).
 
 ### Régler le journal
 Section `journal` de `config.json` :
-- `rayon_sol_km` (2) : un jet **au sol** à moins de 2 km du Bourget est noté.
-- `rayon_vol_km` (4) et `altitude_max_ft` (2000) : un jet **en vol** à moins de 4 km et sous 2 000 pieds (≈ 600 m) est noté.
+- `rayon_vol_km` (4) et `altitude_max_ft` (2000) : un jet **en vol** à moins de 4 km et sous 2 000 pieds (≈ 600 m) est noté, comme arrivée ou comme départ.
 - `couloir_roissy` : voir ci-dessous.
 - `nb_releves_par_execution` (10) et `pause_entre_releves_s` (60) : à chaque lancement, le relevé regarde 10 fois, une fois par minute.
 
 ---
+
+## Arrivées, départs, provenances et destinations
+
+**Toutes les 15 minutes**, le relevé (adsb.lol) note chaque jet d'affaires qui vole bas près du Bourget :
+- **arrivée** s'il descend, ou s'il se dirige vers le Bourget en palier ;
+- **départ** s'il monte, ou s'il s'en éloigne en palier.
+
+Un même avion peut être noté plusieurs fois dans la journée (arrivée le matin, départ l'après-midi,
+retour le soir). Plusieurs observations du même mouvement, à moins de 90 minutes d'écart, ne comptent qu'une fois.
+
+**Chaque matin** (premier relevé après 6 h), le complément interroge **OpenSky**, qui calcule chaque nuit
+les vols de la veille avec leur aéroport de départ et d'arrivée. Il :
+- ajoute la **provenance** des arrivées et la **destination** des départs d'hier et d'avant-hier ;
+- ajoute les mouvements de jets d'affaires que le relevé a ratés (colonne `source` = `opensky`) ;
+- remplit `data/aeroports.json` avec le nom des aéroports (base d'adsb.lol).
+
+Pourquoi le lendemain ? Les signaux des avions ne contiennent ni provenance ni destination, et la base
+d'itinéraires d'adsb.lol ne couvre que les lignes régulières, pas les jets d'affaires (testé).
+
+### Activer OpenSky (une seule fois)
+1. Créer un compte gratuit sur https://opensky-network.org (bouton « Login » → « Register »).
+2. Une fois connecté : menu du compte → **Account** → section **API Client** → **Create**
+   (ou « Reset Credential »). Noter le **client_id** et le **client_secret** affichés
+   (un fichier `credentials.json` peut aussi être téléchargé : il contient les deux).
+3. Sur GitHub : Settings → **Secrets and variables** → **Actions** → **New repository secret**, deux fois :
+   - nom `OPENSKY_CLIENT_ID`, valeur : le client_id ;
+   - nom `OPENSKY_CLIENT_SECRET`, valeur : le client_secret.
+4. Pour tester tout de suite : onglet Actions → « Relevé » → **Run workflow**. Le lancement manuel force
+   le complément ; son résultat apparaît dans l'étape « Complément OpenSky ».
+
+Sans ces secrets, tout fonctionne comme avant, mais sans provenances ni destinations.
+
+**Colonnes du journal** : `date, heure_paris, immatriculation, indicatif, type, sens` (arrivée/départ),
+`aeroport` (code OACI de la provenance ou de la destination, vide si inconnu), `hex` (identifiant du
+transpondeur) et `source` (radar ou opensky). Les lignes d'avant ce changement (« au sol », « en vol »)
+restent affichées telles quelles.
 
 ## Comment on distingue Le Bourget de Roissy
 
@@ -109,12 +147,10 @@ Roissy-CDG est à une dizaine de kilomètres. Ses avions qui arrivent par l'oues
 trois règles :
 
 1. **Seulement les jets d'affaires** : les avions de ligne de Roissy sont déjà exclus.
-2. **Au sol, moins de 2 km du Bourget** : un avion au sol si près ne peut être qu'au Bourget.
-3. **En vol, on exclut un « couloir Roissy »** : une bande de 1,2 km de part et d'autre de l'axe des
+2. **En vol, on exclut un « couloir Roissy »** : une bande de 1,2 km de part et d'autre de l'axe des
    pistes sud de Roissy, prolongé vers l'ouest. Un jet bas dans cette bande est considéré comme du trafic de Roissy.
 
-Le sens du mouvement est déduit de la vitesse verticale : **arrivée** (descend), **départ** (monte),
-**au sol** ou **en vol** (palier).
+Le sens du mouvement (arrivée ou départ) est expliqué dans la section précédente.
 
 ---
 
@@ -130,8 +166,13 @@ Le sens du mouvement est déduit de la vitesse verticale : **arrivée** (descend
 - **Avions invisibles** : certains jets masquent leur identité (programmes LADD/PIA) ou ne sont pas
   captés par les récepteurs bénévoles. Sans immatriculation, le journal note le code hexadécimal (`hex:…`).
 - **Tri Bourget/Roissy géométrique** : quelques erreurs restent possibles. Une approche du Bourget
-  par le nord-est (piste 21) peut passer dans le couloir Roissy : l'avion est alors noté plus tard, une fois au sol.
-- **Un seul passage par avion et par jour** : un aller-retour dans la journée ne compte qu'une fois.
+  par le nord-est (piste 21) peut passer dans le couloir Roissy : le relevé peut alors la rater, mais le complément OpenSky la rattrape le lendemain.
+- **Provenance et destination le lendemain seulement**, et parfois absentes : OpenSky les estime d'après
+  ses propres récepteurs ; si un vol n'est pas capté jusqu'au bout (océan, zone mal couverte), l'aéroport reste vide.
+  OpenSky (compte gratuit) est réservé à un usage non commercial et limite le nombre de requêtes par jour
+  (largement suffisant ici : environ 4 requêtes par jour).
+- **Avions au sol non notés par le relevé** : impossible de savoir s'ils arrivent ou partent ;
+  le complément OpenSky rattrape ces mouvements le lendemain.
 - **API gratuites sans garantie** : adsb.lol annonce qu'une clé (obtenue en hébergeant un récepteur)
   pourrait devenir obligatoire un jour. Ses limites de requêtes ne sont pas chiffrées (« selon la charge »).
 - **Secours airplanes.live** : en décembre 2026, son API **exige une clé**. Sans clé, l'appli fonctionne
@@ -177,6 +218,8 @@ Voir aussi le récapitulatif en fin de conversation. Ordre conseillé :
   **[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)**. Secours facultatif :
   **[airplanes.live](https://airplanes.live)** (une requête par seconde au maximum ; le relais en fait
   au plus une toutes les 15 s par écran, et le relevé une par minute).
+- Provenances, destinations et mouvements complémentaires : **[The OpenSky Network](https://opensky-network.org)**
+  (usage non commercial). Noms des aéroports : base d'adsb.lol.
 - Le journal `data/mouvements.csv` est dérivé de ces données : il reste sous licence ODbL.
 - Fond de carte : © OpenStreetMap contributors (tuiles openstreetmap.org, usage personnel modéré). Affichage : Leaflet (licence BSD).
 

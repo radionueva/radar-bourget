@@ -3,7 +3,9 @@
 #  - se lance toutes les 15 minutes (GitHub peut retarder ou sauter
 #    des lancements : voir README, section "Limites") ;
 #  - peut aussi être lancé à la main : onglet Actions > "Relevé" > Run workflow ;
-#  - enregistre les nouveautés dans data/mouvements.csv et les publie.
+#  - une fois par jour (premier passage après 6 h, heure de Paris) ou à
+#    chaque lancement manuel : complément OpenSky (provenance/destination) ;
+#  - enregistre les nouveautés dans data/ et les publie.
 # =====================================================================
 name: Relevé
 
@@ -24,9 +26,15 @@ concurrency:
 jobs:
   releve:
     runs-on: ubuntu-latest
-    timeout-minutes: 14
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+
+      - name: Complément OpenSky (provenance et destination)
+        run: python3 scripts/complement.py ${{ github.event_name == 'workflow_dispatch' && '--forcer' || '' }}
+        env:
+          OPENSKY_CLIENT_ID: ${{ secrets.OPENSKY_CLIENT_ID }}
+          OPENSKY_CLIENT_SECRET: ${{ secrets.OPENSKY_CLIENT_SECRET }}
 
       - name: Relevé (10 passages, un par minute)
         run: python3 scripts/releve.py
@@ -42,7 +50,7 @@ jobs:
           fi
           git config user.name  "releve-automatique"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/mouvements.csv
+          git add data/
           git commit -m "Journal : nouveaux mouvements"
           # Si quelqu'un a modifié le dépôt entre-temps, on se met à jour puis on réessaie
           for essai in 1 2 3; do

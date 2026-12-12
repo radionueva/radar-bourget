@@ -3,6 +3,7 @@
 
   "aeroport": {
     "nom": "Paris–Le Bourget (LFPB)",
+    "code_oaci": "LFPB",
     "lat": 48.9694,
     "lon": 2.4419,
     "altitude_terrain_ft": 218
@@ -30,8 +31,7 @@
   ],
 
   "journal": {
-    "_aide": "Règles du relevé automatique : un jet d'affaires est noté s'il est au sol près du Bourget, ou en vol bas près du Bourget mais hors du couloir d'approche des pistes sud de Roissy.",
-    "rayon_sol_km": 2.0,
+    "_aide": "Règles du relevé automatique : un jet d'affaires est noté (arrivée ou départ) s'il vole bas près du Bourget, hors du couloir d'approche des pistes sud de Roissy.",
     "rayon_vol_km": 4.0,
     "altitude_max_ft": 2000,
     "couloir_roissy": {
