@@ -118,7 +118,7 @@ les vols de la veille avec leur aéroport de départ et d'arrivée. Il :
 - ajoute la **provenance** des arrivées et la **destination** des départs d'hier et d'avant-hier ;
 - ajoute les mouvements de jets d'affaires que le relevé a ratés (colonne `source` = `opensky`) ; le type
   de chaque avion vient de la base publique [tar1090-db](https://github.com/wiedehopf/tar1090-db), celle d'adsb.lol ;
-- remplit `data/aeroports.json` avec le nom des aéroports (base d'adsb.lol).
+- remplit `data/aeroports.json` avec le nom des aéroports (base publique OurAirports).
 
 Pourquoi le lendemain ? Les signaux des avions ne contiennent ni provenance ni destination, et la base
 d'itinéraires d'adsb.lol ne couvre que les lignes régulières, pas les jets d'affaires (testé).
@@ -220,7 +220,7 @@ Voir aussi le récapitulatif en fin de conversation. Ordre conseillé :
   **[airplanes.live](https://airplanes.live)** (une requête par seconde au maximum ; le relais en fait
   au plus une toutes les 15 s par écran, et le relevé une par minute).
 - Provenances, destinations et mouvements complémentaires : **[The OpenSky Network](https://opensky-network.org)**
-  (usage non commercial). Noms des aéroports : base d'adsb.lol.
+  (usage non commercial). Noms des aéroports : [OurAirports](https://ourairports.com) (domaine public).
 - Le journal `data/mouvements.csv` est dérivé de ces données : il reste sous licence ODbL.
 - Fond de carte : © OpenStreetMap contributors (tuiles openstreetmap.org, usage personnel modéré). Affichage : Leaflet (licence BSD).
 

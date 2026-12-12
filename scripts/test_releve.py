@@ -140,6 +140,14 @@ class TestComplement(AvecJournalTemporaire):
         self.assertIsNone(r)
         self.assertEqual(lignes, [])
 
+    def test_lecture_base_aeroports(self):
+        texte = ('"id","ident","type","name","latitude_deg","longitude_deg","elevation_ft","continent",'
+                 '"iso_country","iso_region","municipality"\n'
+                 '1,"EGLF","medium_airport","Farnborough Airport",0,0,0,"EU","GB","GB-ENG","Farnborough, Hampshire"\n'
+                 '2,"LSGG","large_airport","Geneva International Airport",0,0,0,"EU","CH","CH-GE","Geneva"\n')
+        base = complement.lire_base_aeroports(texte, {"EGLF", "KTEB"})
+        self.assertEqual(base, {"EGLF": {"nom": "Farnborough Airport", "ville": "Farnborough", "pays": "GB"}})
+
     def test_bornes_jour_paris(self):
         from datetime import date
         debut, fin = complement.bornes_jour_paris(date(2026, 12, 12))

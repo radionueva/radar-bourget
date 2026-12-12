@@ -13,7 +13,8 @@ chaque vol. Ce script :
      heure proche) avec la provenance (arrivée) ou la destination (départ) ;
   3. ajoute les mouvements de jets d'affaires que le relevé a ratés (le type
      de l'avion vient de la base publique tar1090-db, celle d'adsb.lol) ;
-  4. met à jour data/aeroports.json (code OACI -> nom de l'aéroport).
+  4. met à jour data/aeroports.json (code OACI -> nom de l'aéroport), d'après
+     la base publique OurAirports (domaine public).
 
 Identifiants OpenSky : deux "secrets" GitHub, OPENSKY_CLIENT_ID et
 OPENSKY_CLIENT_SECRET (voir README). Sans eux, le script ne fait rien.
@@ -44,7 +45,8 @@ PARIS = journal.PARIS
 
 URL_JETON = "https://auth.opensky-network.org/auth/realms/opensky-network/protocol/openid-connect/token"
 URL_API = "https://opensky-network.org/api"
-URL_AEROPORT_ADSBLOL = "https://api.adsb.lol/api/0/airport/{code}"
+# Base publique des aéroports (domaine public) : https://ourairports.com ~12 Mo
+URL_BASE_AEROPORTS = "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv"
 # Base publique des avions (code hexadécimal -> immatriculation, type) :
 # https://github.com/wiedehopf/tar1090-db, utilisée par adsb.lol. ~9 Mo.
 URL_BASE_AVIONS = "https://raw.githubusercontent.com/wiedehopf/tar1090-db/csv/aircraft.csv.gz"
@@ -101,16 +103,24 @@ def charger_base_avions(types_utiles):
     return base
 
 
-def nom_aeroport(code):
-    """Nom d'un aéroport à partir de son code OACI (base d'adsb.lol)."""
-    try:
-        d = requete_json(URL_AEROPORT_ADSBLOL.format(code=code)) or {}
-    except Exception as e:
-        print(f"  ! aéroport {code} introuvable : {e}")
-        return None
-    if not d.get("name"):
-        return None
-    return {"nom": d.get("name", ""), "ville": d.get("location", ""), "pays": d.get("countryiso2", "")}
+def lire_base_aeroports(texte_csv, codes):
+    """Lit le CSV OurAirports et renvoie {code: {nom, ville, pays}} pour les
+    codes demandés. La ville est coupée avant la virgule :
+    "Farnborough, Hampshire" -> "Farnborough"."""
+    base = {}
+    for a in csv.DictReader(io.StringIO(texte_csv)):
+        code = a.get("ident", "")
+        if code in codes:
+            base[code] = {"nom": a.get("name", ""),
+                          "ville": (a.get("municipality") or "").split(",")[0].strip(),
+                          "pays": a.get("iso_country", "")}
+    return base
+
+
+def charger_base_aeroports(codes):
+    req = urllib.request.Request(URL_BASE_AEROPORTS, headers=ENTETES)
+    with urllib.request.urlopen(req, timeout=120) as rep:
+        return lire_base_aeroports(rep.read().decode("utf-8", errors="replace"), codes)
 
 
 # ---------------------------------------------------------------------------
@@ -189,18 +199,20 @@ def bornes_jour_paris(jour):
 
 
 def mettre_a_jour_aeroports(lignes):
-    """Ajoute à data/aeroports.json le nom des aéroports pas encore connus."""
-    connus = json.loads(FICHIER_AEROPORTS.read_text(encoding="utf-8")) if FICHIER_AEROPORTS.exists() else {}
-    codes = sorted({l["aeroport"] for l in lignes if l["aeroport"]} - set(connus))
-    for code in codes:
-        fiche = nom_aeroport(code)
-        if fiche:
-            connus[code] = fiche
-            print(f"  aéroport {code} : {fiche['nom']}")
-        time.sleep(0.5)
-    if codes:
-        FICHIER_AEROPORTS.write_text(json.dumps(connus, ensure_ascii=False, indent=1, sort_keys=True) + "\n",
-                                     encoding="utf-8")
+    """Reconstruit data/aeroports.json pour tous les aéroports du journal.
+    Si la base OurAirports est indisponible, l'ancien fichier est gardé."""
+    codes = {l["aeroport"] for l in lignes if l["aeroport"]}
+    if not codes:
+        return
+    try:
+        base = charger_base_aeroports(codes)
+    except Exception as e:
+        print(f"  ! base des aéroports indisponible ({e}) : noms inchangés.")
+        return
+    inconnus = sorted(codes - set(base))
+    print(f"Aéroports : {len(base)} nommés" + (f", inconnus : {', '.join(inconnus)}" if inconnus else ""))
+    FICHIER_AEROPORTS.write_text(json.dumps(base, ensure_ascii=False, indent=1, sort_keys=True) + "\n",
+                                 encoding="utf-8")
 
 
 def main(forcer=False):
