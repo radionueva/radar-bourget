@@ -15,7 +15,7 @@
     "zoom_initial": 10
   },
 
-  "relais": "",
+  "relais": "https://radar-bourget.vercel.app/api/avions",
   "_aide_relais": "Adresse du relais Vercel (obligatoire pour la carte, voir README), par exemple https://radar-bourget.vercel.app/api/avions",
 
   "jets_affaires": [
