@@ -1,0 +1,52 @@
+# =====================================================================
+#  Relevé automatique des jets d'affaires au Bourget
+#  - se lance toutes les 15 minutes (GitHub peut retarder ou sauter
+#    des lancements : voir README, section "Limites") ;
+#  - peut aussi être lancé à la main : onglet Actions > "Relevé" > Run workflow ;
+#  - enregistre les nouveautés dans data/mouvements.csv et les publie.
+# =====================================================================
+name: Relevé
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+# Autorisation d'écrire dans le dépôt (pour enregistrer le CSV)
+permissions:
+  contents: write
+
+# Jamais deux relevés en même temps
+concurrency:
+  group: releve
+  cancel-in-progress: false
+
+jobs:
+  releve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Relevé (10 passages, un par minute)
+        run: python3 scripts/releve.py
+        env:
+          # Facultatif : clé du secours airplanes.live (Settings > Secrets and variables > Actions)
+          AIRPLANES_LIVE_KEY: ${{ secrets.AIRPLANES_LIVE_KEY }}
+
+      - name: Enregistrer le journal s'il a changé
+        run: |
+          if git diff --quiet -- data/; then
+            echo "Rien de nouveau."
+            exit 0
+          fi
+          git config user.name  "releve-automatique"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/mouvements.csv
+          git commit -m "Journal : nouveaux mouvements"
+          # Si quelqu'un a modifié le dépôt entre-temps, on se met à jour puis on réessaie
+          for essai in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            sleep 5
+          done
+          exit 1

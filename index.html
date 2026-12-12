@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <!-- viewport-fit=cover : utilise tout l'écran de l'iPhone, encoche comprise -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Permet "Ajouter à l'écran d'accueil" en mode plein écran sur iPhone -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Radar LFPB">
+  <meta name="theme-color" content="#0b0f14">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icone-180.png">
+  <title>Radar Le Bourget</title>
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- La carte occupe tout l'écran -->
+  <div id="carte"></div>
+
+  <!-- Barre du haut : titre + état de la dernière mise à jour -->
+  <header class="barre-haut">
+    <div>
+      <div class="titre">Radar Le Bourget</div>
+      <div id="etat" class="etat">Chargement…</div>
+    </div>
+    <div id="compteur" class="compteur">–</div>
+  </header>
+
+  <!-- Boutons de réglage (gros, pour le pouce) -->
+  <div class="boutons">
+    <button id="btn-filtre" class="bouton actif">Jets d'affaires</button>
+    <button id="btn-rayon" class="bouton">25 NM</button>
+    <button id="btn-centrer" class="bouton" aria-label="Recentrer sur Le Bourget">◎</button>
+  </div>
+
+  <!-- Fiche de l'avion sélectionné (cachée au départ) -->
+  <section id="fiche" class="fiche cachee" aria-live="polite">
+    <button id="fiche-fermer" class="fiche-fermer" aria-label="Fermer">✕</button>
+    <div id="fiche-contenu"></div>
+  </section>
+
+  <!-- Onglets du bas -->
+  <nav class="onglets">
+    <a href="index.html" class="onglet actif">Carte</a>
+    <a href="historique.html" class="onglet">Historique</a>
+  </nav>
+
+
+  <script src="vendor/leaflet.js"></script>
+  <script src="modeles.js"></script>
+  <script src="commun.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+/* =====================================================================
+   Style commun — mode sombre, pensé pour iPhone
+   Les "env(safe-area-inset-…)" évitent l'encoche et la barre du bas.
+   ===================================================================== */
+:root {
+  --fond: #0b0f14;
+  --panneau: rgba(20, 26, 34, 0.92);
+  --texte: #e8edf2;
+  --discret: #8a97a6;
+  --accent: #ffb703;      /* jets d'affaires */
+  --autre: #6c8aa8;       /* autre trafic */
+  --bleu: #4cc9f0;
+  --erreur: #ff6b6b;
+  --haut: env(safe-area-inset-top, 0px);
+  --bas: env(safe-area-inset-bottom, 0px);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; height: 100%; background: var(--fond); color: var(--texte);
+  font: 16px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+a { color: var(--bleu); }
+
+/* --- Carte plein écran --- */
+#carte { position: fixed; inset: 0; background: var(--fond); }
+.leaflet-container { background: var(--fond); }
+.leaflet-control-attribution {
+  background: rgba(0,0,0,.5) !important; color: var(--discret) !important; font-size: 10px;
+  margin-bottom: calc(64px + var(--bas)) !important;
+}
+.leaflet-control-attribution a { color: var(--discret) !important; }
+
+/* --- Barre du haut --- */
+.barre-haut {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: calc(10px + var(--haut)) 16px 10px;
+  background: linear-gradient(var(--fond), rgba(11,15,20,0.0));
+  pointer-events: none;
+}
+.titre { font-weight: 700; font-size: 20px; }
+.etat { font-size: 13px; color: var(--discret); }
+.etat.erreur { color: var(--erreur); }
+.compteur {
+  background: var(--panneau); border-radius: 20px; padding: 6px 12px;
+  font-weight: 600; color: var(--accent);
+}
+
+/* --- Gros boutons à droite --- */
+.boutons {
+  position: fixed; right: 12px; top: calc(80px + var(--haut)); z-index: 1000;
+  display: flex; flex-direction: column; gap: 10px; align-items: flex-end;
+}
+.bouton {
+  min-width: 56px; min-height: 52px; padding: 0 16px;
+  border: 1px solid #2a3442; border-radius: 16px;
+  background: var(--panneau); color: var(--texte);
+  font-size: 17px; font-weight: 600; cursor: pointer;
+}
+.bouton.actif { background: var(--accent); color: #111; border-color: var(--accent); }
+.bouton:active { transform: scale(0.96); }
+
+/* --- Icônes d'avions --- */
+.avion { position: relative; width: 36px; height: 36px; }
+.avion svg { width: 36px; height: 36px; fill: var(--autre); stroke: #000; stroke-width: .6; }
+.avion.jet svg { fill: var(--accent); }
+.avion.sol svg { opacity: .6; }
+.avion.choisi svg { fill: var(--bleu); filter: drop-shadow(0 0 6px var(--bleu)); }
+.etiquette {
+  position: absolute; left: 34px; top: 8px; white-space: nowrap;
+  font-size: 11px; font-weight: 600; color: var(--texte);
+  background: rgba(0,0,0,.55); padding: 1px 4px; border-radius: 4px;
+}
+
+/* --- Fiche de l'avion (panneau du bas) --- */
+.fiche {
+  position: fixed; left: 8px; right: 8px; bottom: calc(68px + var(--bas)); z-index: 1100;
+  background: var(--panneau); border: 1px solid #2a3442; border-radius: 20px;
+  padding: 16px; max-height: 60vh; overflow-y: auto;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.fiche.cachee { display: none; }
+.fiche-fermer {
+  position: absolute; top: 8px; right: 8px; width: 48px; height: 48px;
+  border: none; border-radius: 24px; background: #1f2732; color: var(--texte); font-size: 20px;
+}
+.fiche-titre { font-size: 26px; font-weight: 700; color: var(--accent); margin-right: 56px; }
+.fiche-sous-titre { font-size: 18px; font-weight: 600; margin: 4px 0 8px; }
+.fiche-grille { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; margin-top: 10px; }
+.fiche-grille span { display: block; font-size: 12px; color: var(--discret); text-transform: uppercase; letter-spacing: .03em; }
+.fiche-modele { margin-top: 14px; padding-top: 12px; border-top: 1px solid #2a3442; }
+.discret { color: var(--discret); font-size: 13px; margin: 8px 0 0; }
+
+/* --- Onglets du bas --- */
+.onglets {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 1200;
+  display: flex; background: #0f141b; border-top: 1px solid #222b36;
+  padding-bottom: var(--bas);
+}
+.onglet {
+  flex: 1; text-align: center; padding: 18px 0; min-height: 60px;
+  color: var(--discret); text-decoration: none; font-weight: 600; font-size: 17px;
+}
+.onglet.actif { color: var(--accent); }
+
+
+/* --- Page Historique --- */
+.page {
+  padding: calc(16px + var(--haut)) 16px calc(90px + var(--bas));
+  max-width: 720px; margin: 0 auto;
+}
+.page h1 { font-size: 26px; margin: 0 0 4px; }
+.page h2 { font-size: 19px; margin: 26px 0 10px; color: var(--accent); }
+.carte-info { background: #141a22; border: 1px solid #222b36; border-radius: 16px; padding: 12px 14px; }
+.chiffre { font-size: 40px; font-weight: 700; color: var(--accent); }
+.ligne { display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid #1f2732; }
+.ligne:last-child { border-bottom: none; }
+.ligne .petit { color: var(--discret); font-size: 14px; }
+.barre { height: 10px; border-radius: 5px; background: var(--accent); margin-top: 4px; }
+.page .credits-page { color: var(--discret); font-size: 12px; margin-top: 30px; }

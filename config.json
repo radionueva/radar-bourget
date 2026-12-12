@@ -1,0 +1,47 @@
+{
+  "_aide": "Fichier de réglages partagé par la carte (navigateur) et le relevé automatique (GitHub Actions). Gardez les guillemets et les virgules. Le README explique chaque réglage.",
+
+  "aeroport": {
+    "nom": "Paris–Le Bourget (LFPB)",
+    "lat": 48.9694,
+    "lon": 2.4419,
+    "altitude_terrain_ft": 218
+  },
+
+  "carte": {
+    "rayon_nm_defaut": 25,
+    "rayons_proposes_nm": [10, 25, 50],
+    "rafraichissement_s": 15,
+    "zoom_initial": 10
+  },
+
+  "relais": "",
+  "_aide_relais": "Adresse du relais Vercel (obligatoire pour la carte, voir README), par exemple https://radar-bourget.vercel.app/api/avions",
+
+  "jets_affaires": [
+    "FA7X", "FA8X", "FA6X", "FA50", "F900", "F2TH", "F2TS",
+    "GLEX", "GL5T", "GL7T",
+    "CL30", "CL35", "CL60",
+    "GLF4", "GLF5", "GLF6", "GA5C", "GA6C", "GA7C", "GA8C", "G280", "G150", "GALX",
+    "E50P", "E55P", "E35L", "E545", "E550",
+    "C510", "C25A", "C25B", "C25C", "C56X", "C680", "C68A", "C700", "C750",
+    "LJ45", "LJ60", "LJ75", "H25B", "PRM1", "HDJT", "SF50",
+    "PC24"
+  ],
+
+  "journal": {
+    "_aide": "Règles du relevé automatique : un jet d'affaires est noté s'il est au sol près du Bourget, ou en vol bas près du Bourget mais hors du couloir d'approche des pistes sud de Roissy.",
+    "rayon_sol_km": 2.0,
+    "rayon_vol_km": 4.0,
+    "altitude_max_ft": 2000,
+    "couloir_roissy": {
+      "_aide": "Axe des pistes sud de Roissy (08/26), prolongé de part et d'autre. Les avions à moins de 'demi_largeur_km' de cet axe sont considérés comme du trafic de Roissy.",
+      "lat": 48.998,
+      "lon": 2.55,
+      "cap_deg": 85,
+      "demi_largeur_km": 1.2
+    },
+    "nb_releves_par_execution": 10,
+    "pause_entre_releves_s": 60
+  }
+}
