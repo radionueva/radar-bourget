@@ -24,6 +24,9 @@ a { color: var(--bleu); }
 /* --- Carte plein écran --- */
 #carte { position: fixed; inset: 0; background: var(--fond); }
 .leaflet-container { background: var(--fond); }
+/* Assombrit le fond OpenStreetMap (clair à l'origine) : inversion des
+   couleurs puis rotation de teinte pour garder l'eau bleue et les parcs verts */
+.fond-sombre { filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9) saturate(0.6); }
 .leaflet-control-attribution {
   background: rgba(0,0,0,.5) !important; color: var(--discret) !important; font-size: 10px;
   margin-bottom: calc(64px + var(--bas)) !important;

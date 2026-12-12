@@ -178,7 +178,7 @@ Voir aussi le récapitulatif en fin de conversation. Ordre conseillé :
   **[airplanes.live](https://airplanes.live)** (une requête par seconde au maximum ; le relais en fait
   au plus une toutes les 15 s par écran, et le relevé une par minute).
 - Le journal `data/mouvements.csv` est dérivé de ces données : il reste sous licence ODbL.
-- Fond de carte : © OpenStreetMap contributors, © CARTO. Affichage : Leaflet (licence BSD).
+- Fond de carte : © OpenStreetMap contributors (tuiles openstreetmap.org, usage personnel modéré). Affichage : Leaflet (licence BSD).
 
 ## Pour vérifier le relevé (facultatif)
 ```bash

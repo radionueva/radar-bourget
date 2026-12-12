@@ -43,14 +43,18 @@ async function demarrer() {
   const { lat, lon } = config.aeroport;
   carte = L.map("carte", { zoomControl: false, attributionControl: true })
            .setView([lat, lon], config.carte.zoom_initial);
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-    maxZoom: 18,
+  // Fond de carte OpenStreetMap : gratuit et sans clé (CARTO exige
+  // désormais une clé). Il est clair à l'origine : style.css l'assombrit
+  // avec un filtre (classe "fond-sombre"), sans toucher aux avions.
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    className: "fond-sombre",
     // Crédits obligatoires : données avions (licence ODbL) + fond de carte
     attribution:
       'Données <a href="https://adsb.lol" target="_blank" rel="noopener">adsb.lol</a> ' +
       '(<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a>) · ' +
       'secours <a href="https://airplanes.live" target="_blank" rel="noopener">airplanes.live</a> · ' +
-      'Carte © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/attributions">CARTO</a>',
+      'Carte © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   }).addTo(carte);
   carte.attributionControl.setPrefix(false);
 
