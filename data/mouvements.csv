@@ -340,3 +340,5 @@ date,heure_paris,immatriculation,indicatif,type,sens,aeroport,hex,source
 2026-12-13,14:11,CS-PHI,NJE741H,E55P,arrivée,,494109,radar
 2026-12-13,15:37,A7-CHJ,QQE732,GA7C,arrivée,,06a371,radar
 2026-12-13,15:40,F-HSBL,PEA501,E50P,arrivée,,39c82b,radar
+2026-12-13,16:48,CN-KAS,CNKAS,GL5T,arrivée,,020146,radar
+2026-12-13,16:54,I-RPRR,SIO007,GLEX,arrivée,,300a95,radar
