@@ -335,3 +335,5 @@ date,heure_paris,immatriculation,indicatif,type,sens,aeroport,hex,source
 2026-12-12,22:02,9H-VCB,VJT453,CL35,départ,LFMN,4d20cf,opensky
 2026-12-12,22:53,F-GPNJ,LEA119J,F900,arrivée,,393da9,opensky
 2026-12-13,10:19,T7-MIK,T7MIK,FA8X,départ,,500141,radar
+2026-12-13,13:00,PH-CBV,PHCBV,F2TH,départ,,485564,radar
+2026-12-13,13:04,CS-DVH,VVV212,C25B,départ,,4912c8,radar
