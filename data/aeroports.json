@@ -1,4 +1,9 @@
 {
+ "BR-2377": {
+  "nom": "Fazenda Ipanema Airport",
+  "pays": "BR",
+  "ville": "Iperó"
+ },
  "EBAW": {
   "nom": "Antwerp International Airport (Deurne)",
   "pays": "BE",
@@ -7,37 +12,47 @@
  "EBBR": {
   "nom": "Brussels Airport",
   "pays": "BE",
-  "ville": "Brussels"
+  "ville": "Zaventem"
  },
  "EBKT": {
-  "nom": "Wevelgem Airport",
+  "nom": "Kortrijk-Wevelgem International Airport",
   "pays": "BE",
   "ville": "Wevelgem"
  },
  "EBMB": {
   "nom": "Melsbroek Air Base",
   "pays": "BE",
-  "ville": "15th Air Transport Wing"
+  "ville": "Steenokkerzeel"
  },
  "EDDB": {
   "nom": "Berlin Brandenburg Airport",
   "pays": "DE",
   "ville": "Berlin"
  },
+ "EDDF": {
+  "nom": "Frankfurt Main Airport",
+  "pays": "DE",
+  "ville": "Frankfurt am Main"
+ },
  "EDDH": {
-  "nom": "Hamburg Airport",
+  "nom": "Hamburg Helmut Schmidt Airport",
   "pays": "DE",
   "ville": "Hamburg"
  },
  "EDDK": {
   "nom": "Cologne Bonn Airport",
   "pays": "DE",
-  "ville": "Cologne"
+  "ville": "Köln (Cologne)"
  },
  "EDDM": {
-  "nom": "Munich International Airport",
+  "nom": "Munich Airport",
   "pays": "DE",
   "ville": "Munich"
+ },
+ "EDDV": {
+  "nom": "Hannover Airport",
+  "pays": "DE",
+  "ville": "Hannover"
  },
  "EDFM": {
   "nom": "Mannheim-City Airport",
@@ -47,32 +62,107 @@
  "EDLP": {
   "nom": "Paderborn Lippstadt Airport",
   "pays": "DE",
-  "ville": "Paderborn"
+  "ville": "Büren"
  },
  "EDLV": {
-  "nom": "Niederrhein Airport",
+  "nom": "Weeze (Niederrhein) Airport",
   "pays": "DE",
   "ville": "Weeze"
  },
  "EDSB": {
   "nom": "Karlsruhe Baden-Baden Airport",
   "pays": "DE",
-  "ville": "Baden-Baden"
+  "ville": "Rheinmünster"
  },
  "EGBP": {
-  "nom": "Kemble Airport",
+  "nom": "Cotswold Airport",
   "pays": "GB",
-  "ville": "Kemble"
+  "ville": "Cirencester"
+ },
+ "EGCC": {
+  "nom": "Manchester Airport",
+  "pays": "GB",
+  "ville": "Manchester"
  },
  "EGFF": {
   "nom": "Cardiff International Airport",
   "pays": "GB",
   "ville": "Cardiff"
  },
+ "EGGD": {
+  "nom": "Bristol Airport",
+  "pays": "GB",
+  "ville": "Bristol"
+ },
+ "EGGP": {
+  "nom": "Liverpool John Lennon Airport",
+  "pays": "GB",
+  "ville": "Liverpool"
+ },
+ "EGGW": {
+  "nom": "London Luton Airport",
+  "pays": "GB",
+  "ville": "Luton"
+ },
+ "EGJJ": {
+  "nom": "Jersey Airport",
+  "pays": "JE",
+  "ville": "St. Peter"
+ },
+ "EGKB": {
+  "nom": "London Biggin Hill Airport",
+  "pays": "GB",
+  "ville": "London"
+ },
+ "EGLC": {
+  "nom": "London City Airport",
+  "pays": "GB",
+  "ville": "London"
+ },
+ "EGLF": {
+  "nom": "Farnborough Airport",
+  "pays": "GB",
+  "ville": "Farnborough"
+ },
+ "EGNM": {
+  "nom": "Leeds Bradford Airport",
+  "pays": "GB",
+  "ville": "Leeds"
+ },
+ "EGNR": {
+  "nom": "Hawarden Airport",
+  "pays": "GB",
+  "ville": "Broughton"
+ },
+ "EGNX": {
+  "nom": "East Midlands Airport",
+  "pays": "GB",
+  "ville": "Nottingham"
+ },
+ "EGPD": {
+  "nom": "Aberdeen International Airport",
+  "pays": "GB",
+  "ville": "Aberdeen"
+ },
+ "EGPF": {
+  "nom": "Glasgow Airport",
+  "pays": "GB",
+  "ville": "Glasgow"
+ },
+ "EGTE": {
+  "nom": "Exeter International Airport",
+  "pays": "GB",
+  "ville": "Exeter"
+ },
+ "EGTK": {
+  "nom": "London Oxford Airport",
+  "pays": "GB",
+  "ville": "Kidlington"
+ },
  "EGWU": {
   "nom": "RAF Northolt",
   "pays": "GB",
-  "ville": "London"
+  "ville": "Northolt"
  },
  "EHAM": {
   "nom": "Amsterdam Airport Schiphol",
@@ -84,13 +174,23 @@
   "pays": "NL",
   "ville": "Maastricht"
  },
+ "EHGG": {
+  "nom": "Groningen Airport Eelde",
+  "pays": "NL",
+  "ville": "Groningen"
+ },
+ "EHRD": {
+  "nom": "Rotterdam The Hague Airport",
+  "pays": "NL",
+  "ville": "Rotterdam"
+ },
  "EIDW": {
   "nom": "Dublin Airport",
   "pays": "IE",
   "ville": "Dublin"
  },
  "EKOD": {
-  "nom": "Odense Airport",
+  "nom": "Odense Hans Christian Andersen Airport",
   "pays": "DK",
   "ville": "Odense"
  },
@@ -124,40 +224,170 @@
   "pays": "SN",
   "ville": "Dakar"
  },
- "LFGA": {
-  "nom": "Colmar-Houssen Airport",
+ "HLZW": {
+  "nom": "Zuwarah International Airport",
+  "pays": "LY",
+  "ville": "Zuwarah"
+ },
+ "IT-0085": {
+  "nom": "Samolaco Airfield",
+  "pays": "IT",
+  "ville": "Samolaco (SO)"
+ },
+ "KBGR": {
+  "nom": "Bangor International Airport",
+  "pays": "US",
+  "ville": "Bangor"
+ },
+ "KBOS": {
+  "nom": "Boston Logan International Airport",
+  "pays": "US",
+  "ville": "Boston"
+ },
+ "KHOU": {
+  "nom": "William P. Hobby Airport",
+  "pays": "US",
+  "ville": "Houston"
+ },
+ "KHPN": {
+  "nom": "Westchester County Airport",
+  "pays": "US",
+  "ville": "White Plains"
+ },
+ "KHTO": {
+  "nom": "Town of East Hampton Airport",
+  "pays": "US",
+  "ville": "East Hampton"
+ },
+ "KLAX": {
+  "nom": "Los Angeles International Airport",
+  "pays": "US",
+  "ville": "Los Angeles"
+ },
+ "KLIT": {
+  "nom": "Bill & Hillary Clinton National Airport/Adams Field",
+  "pays": "US",
+  "ville": "Little Rock"
+ },
+ "KMDW": {
+  "nom": "Chicago Midway International Airport",
+  "pays": "US",
+  "ville": "Chicago"
+ },
+ "KTEB": {
+  "nom": "Teterboro Airport",
+  "pays": "US",
+  "ville": "Teterboro"
+ },
+ "KTTN": {
+  "nom": "Trenton Mercer Airport",
+  "pays": "US",
+  "ville": "Ewing Township"
+ },
+ "KTYS": {
+  "nom": "McGhee Tyson Airport",
+  "pays": "US",
+  "ville": "Knoxville/Maryville"
+ },
+ "LEBL": {
+  "nom": "Josep Tarradellas Barcelona-El Prat Airport",
+  "pays": "ES",
+  "ville": "Barcelona"
+ },
+ "LEGE": {
+  "nom": "Girona-Costa Brava Airport",
+  "pays": "ES",
+  "ville": "Girona"
+ },
+ "LEIB": {
+  "nom": "Ibiza Airport",
+  "pays": "ES",
+  "ville": "Ibiza (Eivissa)"
+ },
+ "LEIZ": {
+  "nom": "La Perdiz - Torre De Juan Abad Airfield",
+  "pays": "ES",
+  "ville": "Torre de Juan Abad"
+ },
+ "LELL": {
+  "nom": "Sabadell Airfield",
+  "pays": "ES",
+  "ville": "Sabadell"
+ },
+ "LEMD": {
+  "nom": "Adolfo Suárez Madrid–Barajas Airport",
+  "pays": "ES",
+  "ville": "Madrid"
+ },
+ "LEMG": {
+  "nom": "Málaga-Costa del Sol Airport",
+  "pays": "ES",
+  "ville": "Málaga"
+ },
+ "LEVC": {
+  "nom": "Valencia Airport",
+  "pays": "ES",
+  "ville": "Valencia"
+ },
+ "LFBD": {
+  "nom": "Bordeaux–Mérignac Airport",
   "pays": "FR",
-  "ville": "Colmar/Houssen"
+  "ville": "Bordeaux"
+ },
+ "LFBF": {
+  "nom": "Toulouse-Francazal (BA 101) Air Base",
+  "pays": "FR",
+  "ville": "Toulouse/Francazal"
+ },
+ "LFBI": {
+  "nom": "Poitiers-Biard Airport",
+  "pays": "FR",
+  "ville": "Poitiers/Biard"
+ },
+ "LFBZ": {
+  "nom": "Biarritz Pays Basque airport",
+  "pays": "FR",
+  "ville": "Biarritz"
+ },
+ "LFGA": {
+  "nom": "Colmar Houssen airport",
+  "pays": "FR",
+  "ville": "Colmar"
  },
  "LFJR": {
-  "nom": "Angers-Loire Airport",
+  "nom": "Angers Marcé airport",
   "pays": "FR",
-  "ville": "Angers/Marcé"
+  "ville": "Angers"
+ },
+ "LFLA": {
+  "nom": "Auxerre Branches airport",
+  "pays": "FR",
+  "ville": "Auxerre"
  },
  "LFLB": {
-  "nom": "Chambéry-Savoie Airport",
+  "nom": "Chambéry Aix les Bains airport",
   "pays": "FR",
   "ville": "Chambéry"
  },
  "LFLC": {
-  "nom": "Clermont-Ferrand Auvergne Airport",
+  "nom": "Clermont-Ferrand Auvergne airport",
   "pays": "FR",
-  "ville": "Clermont-Ferrand/Auvergne"
+  "ville": "Clermont-Ferrand"
  },
  "LFLS": {
-  "nom": "Grenoble-Isère Airport",
+  "nom": "Grenoble Alpes Isère Airport",
   "pays": "FR",
-  "ville": "Grenoble/Saint-Geoirs"
+  "ville": "Grenoble"
  },
  "LFMD": {
-  "nom": "Cannes-Mandelieu Airport",
+  "nom": "Cannes Mandelieu Airport",
   "pays": "FR",
-  "ville": "Cannes/Mandelieu"
+  "ville": "Cannes"
  },
  "LFML": {
   "nom": "Marseille Provence Airport",
   "pays": "FR",
-  "ville": "Marseille"
+  "ville": "Marignane"
  },
  "LFMN": {
   "nom": "Nice-Côte d'Azur Airport",
@@ -165,82 +395,142 @@
   "ville": "Nice"
  },
  "LFPB": {
-  "nom": "Paris-Le Bourget Airport",
+  "nom": "Paris-Le Bourget International Airport",
   "pays": "FR",
   "ville": "Paris"
  },
  "LFPG": {
   "nom": "Charles de Gaulle International Airport",
   "pays": "FR",
-  "ville": "Paris"
+  "ville": "Paris (Roissy-en-France"
  },
  "LFRB": {
-  "nom": "Brest Bretagne Airport",
+  "nom": "Brest Bretagne airport",
   "pays": "FR",
-  "ville": "Brest/Guipavas"
+  "ville": "Brest"
+ },
+ "LFRI": {
+  "nom": "La Roche-sur-Yon Les Ajoncs Airport",
+  "pays": "FR",
+  "ville": "La Roche-sur-Yon"
+ },
+ "LFRN": {
+  "nom": "Rennes-Saint-Jacques Airport",
+  "pays": "FR",
+  "ville": "Saint-Jacques-de-la-Lande"
+ },
+ "LFRS": {
+  "nom": "Nantes Atlantique Airport",
+  "pays": "FR",
+  "ville": "Nantes"
+ },
+ "LFRT": {
+  "nom": "Saint-Brieuc-Armor Airport",
+  "pays": "FR",
+  "ville": "Trémuson"
+ },
+ "LFST": {
+  "nom": "Strasbourg Airport",
+  "pays": "FR",
+  "ville": "Strasbourg"
+ },
+ "LFTH": {
+  "nom": "Toulon-Hyères Airport",
+  "pays": "FR",
+  "ville": "Hyères"
+ },
+ "LFTZ": {
+  "nom": "La Môle Airport",
+  "pays": "FR",
+  "ville": "Saint-Tropez"
+ },
+ "LGTS": {
+  "nom": "Thessaloniki Macedonia International Airport",
+  "pays": "GR",
+  "ville": "Thessaloniki"
+ },
+ "LHBP": {
+  "nom": "Budapest Liszt Ferenc International Airport",
+  "pays": "HU",
+  "ville": "Budapest"
  },
  "LIMC": {
-  "nom": "Malpensa International Airport",
+  "nom": "Milan Malpensa International Airport",
   "pays": "IT",
-  "ville": "Milan"
+  "ville": "Ferno (VA)"
  },
  "LIME": {
-  "nom": "Bergamo / Orio Al Serio Airport",
+  "nom": "Il Caravaggio International Airport",
   "pays": "IT",
-  "ville": "Bergamo"
+  "ville": "Orio al Serio (BG)"
  },
  "LIMF": {
-  "nom": "Torino / Caselle International Airport",
+  "nom": "Turin Airport",
   "pays": "IT",
-  "ville": "Torino"
+  "ville": "Caselle Torinese (TO)"
  },
  "LIML": {
-  "nom": "Linate Airport",
+  "nom": "Milano Linate Airport",
   "pays": "IT",
-  "ville": "Milan"
+  "ville": "Segrate (MI)"
  },
  "LIPB": {
   "nom": "Bolzano Airport",
   "pays": "IT",
-  "ville": "Bolzano"
+  "ville": "Bolzano (BZ)"
  },
  "LIPX": {
-  "nom": "Verona / Villafranca Airport",
+  "nom": "Verona Villafranca Valerio Catullo Airport",
   "pays": "IT",
-  "ville": "Verona"
+  "ville": "Caselle (VR)"
  },
  "LIRA": {
-  "nom": "Ciampino Airport",
+  "nom": "Ciampino–G. B. Pastine International Airport",
   "pays": "IT",
-  "ville": "Roma"
+  "ville": "Rome"
  },
  "LIRQ": {
-  "nom": "Firenze / Peretola Airport",
+  "nom": "Florence Airport, Peretola",
   "pays": "IT",
-  "ville": "Firenze"
+  "ville": "Firenze (FI)"
  },
  "LIRZ": {
-  "nom": "Perugia / San Egidio Airport",
+  "nom": "Perugia San Francesco d'Assisi – Umbria International Airport",
   "pays": "IT",
-  "ville": "Perugia"
+  "ville": "Perugia (PG)"
  },
  "LKPR": {
-  "nom": "Ruzyně International Airport",
+  "nom": "Václav Havel Airport Prague",
   "pays": "CZ",
   "ville": "Prague"
+ },
+ "LLBG": {
+  "nom": "Ben Gurion International Airport",
+  "pays": "IL",
+  "ville": "Tel Aviv"
+ },
+ "LOWL": {
+  "nom": "Linz-Hörsching Airport",
+  "pays": "AT",
+  "ville": "Linz"
  },
  "LOWS": {
   "nom": "Salzburg Airport",
   "pays": "AT",
   "ville": "Salzburg"
  },
+ "LOWW": {
+  "nom": "Vienna International Airport",
+  "pays": "AT",
+  "ville": "Vienna"
+ },
  "LPCS": {
-  "nom": "Cascais",
+  "nom": "Cascais Airport",
   "pays": "PT",
   "ville": "Cascais"
  },
  "LSGG": {
-  "nom": "Geneva Cointrin International Airport",
+  "nom": "Geneva International Airport",
   "pays": "CH",
   "ville": "Geneva"
  },
@@ -249,15 +539,20 @@
   "pays": "CH",
   "ville": "Sion"
  },
+ "LSMP": {
+  "nom": "Payerne Air Base",
+  "pays": "CH",
+  "ville": "Payerne"
+ },
  "LSZA": {
   "nom": "Lugano Airport",
   "pays": "CH",
-  "ville": "Lugano"
+  "ville": "Agno"
  },
  "LSZH": {
   "nom": "Zürich Airport",
   "pays": "CH",
-  "ville": "Zürich"
+  "ville": "Zurich"
  },
  "LTAC": {
   "nom": "Esenboğa International Airport",
@@ -265,28 +560,53 @@
   "ville": "Ankara"
  },
  "LTBA": {
-  "nom": "Atatürk International Airport",
+  "nom": "İstanbul Atatürk Airport",
   "pays": "TR",
-  "ville": "Istanbul"
+  "ville": "Istanbul(Bakırköy)"
+ },
+ "LUKK": {
+  "nom": "Chişinău International Airport",
+  "pays": "MD",
+  "ville": "Chişinău"
  },
  "LYBE": {
   "nom": "Belgrade Nikola Tesla Airport",
   "pays": "RS",
-  "ville": "Belgrad"
+  "ville": "Belgrade"
  },
  "LZIB": {
   "nom": "M. R. Štefánik Airport",
   "pays": "SK",
   "ville": "Bratislava"
  },
+ "OJAM": {
+  "nom": "Marka International (Amman Civil) Airport",
+  "pays": "JO",
+  "ville": "Amman"
+ },
+ "OMDW": {
+  "nom": "Al Maktoum International Airport",
+  "pays": "AE",
+  "ville": "Dubai(Jebel Ali)"
+ },
  "OTBD": {
   "nom": "Doha International Airport",
   "pays": "QA",
   "ville": "Doha"
  },
+ "SBJH": {
+  "nom": "São Paulo Catarina Executive Airport",
+  "pays": "BR",
+  "ville": "São Roque"
+ },
  "SDCO": {
   "nom": "Sorocaba Airport",
   "pays": "BR",
   "ville": "Sorocaba"
+ },
+ "ZGSZ": {
+  "nom": "Shenzhen Bao'an International Airport",
+  "pays": "CN",
+  "ville": "Shenzhen"
  }
 }
