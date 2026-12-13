@@ -338,3 +338,5 @@ date,heure_paris,immatriculation,indicatif,type,sens,aeroport,hex,source
 2026-12-13,13:00,PH-CBV,PHCBV,F2TH,départ,,485564,radar
 2026-12-13,13:04,CS-DVH,VVV212,C25B,départ,,4912c8,radar
 2026-12-13,14:11,CS-PHI,NJE741H,E55P,arrivée,,494109,radar
+2026-12-13,15:37,A7-CHJ,QQE732,GA7C,arrivée,,06a371,radar
+2026-12-13,15:40,F-HSBL,PEA501,E50P,arrivée,,39c82b,radar
