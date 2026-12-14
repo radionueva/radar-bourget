@@ -19,7 +19,9 @@ const MODELES = {
   // --- Bombardier (Canada) ---
   GLEX: { constructeur: "Bombardier", nom: "Global Express / 6000 / 6500", autonomie_km: 11100, passagers: "13 à 17", service: 1999 },
   GL5T: { constructeur: "Bombardier", nom: "Global 5000 / 5500", autonomie_km: 10700, passagers: "13 à 16", service: 2005 },
-  GL7T: { constructeur: "Bombardier", nom: "Global 7500", autonomie_km: 14200, passagers: "14 à 19", service: 2018 },
+  // Le Global 8000 partage le plus souvent le code GL7T avec le 7500 dans les bases de données.
+  GL7T: { constructeur: "Bombardier", nom: "Global 7500 / 8000", autonomie_km: 14200, passagers: "14 à 19", service: 2018 },
+  GL8T: { constructeur: "Bombardier", nom: "Global 8000", autonomie_km: 14800, passagers: "14 à 19", service: 2025 },
   CL30: { constructeur: "Bombardier", nom: "Challenger 300", autonomie_km: 5700, passagers: "8 à 10", service: 2004 },
   CL35: { constructeur: "Bombardier", nom: "Challenger 350 / 3500", autonomie_km: 5900, passagers: "8 à 10", service: 2014 },
   CL60: { constructeur: "Bombardier", nom: "Challenger 600 à 650", autonomie_km: 7400, passagers: "10 à 12", service: 1980 },
