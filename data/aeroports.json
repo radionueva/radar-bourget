@@ -4,6 +4,11 @@
   "pays": "BR",
   "ville": "Iperó"
  },
+ "CYUL": {
+  "nom": "Montreal / Pierre Elliott Trudeau International Airport",
+  "pays": "CA",
+  "ville": "Montréal"
+ },
  "EBAW": {
   "nom": "Antwerp International Airport (Deurne)",
   "pays": "BE",
@@ -13,6 +18,11 @@
   "nom": "Brussels Airport",
   "pays": "BE",
   "ville": "Zaventem"
+ },
+ "EBCI": {
+  "nom": "Brussels South Charleroi Airport",
+  "pays": "BE",
+  "ville": "Charleroi"
  },
  "EBKT": {
   "nom": "Kortrijk-Wevelgem International Airport",
@@ -43,6 +53,11 @@
   "nom": "Cologne Bonn Airport",
   "pays": "DE",
   "ville": "Köln (Cologne)"
+ },
+ "EDDL": {
+  "nom": "Düsseldorf Airport",
+  "pays": "DE",
+  "ville": "Düsseldorf"
  },
  "EDDM": {
   "nom": "Munich Airport",
@@ -144,6 +159,11 @@
   "pays": "GB",
   "ville": "Aberdeen"
  },
+ "EGPE": {
+  "nom": "Inverness Airport",
+  "pays": "GB",
+  "ville": "Inverness"
+ },
  "EGPF": {
   "nom": "Glasgow Airport",
   "pays": "GB",
@@ -189,6 +209,11 @@
   "pays": "IE",
   "ville": "Dublin"
  },
+ "EIKN": {
+  "nom": "Ireland West Airport Knock",
+  "pays": "IE",
+  "ville": "Charlestown"
+ },
  "EKOD": {
   "nom": "Odense Hans Christian Andersen Airport",
   "pays": "DK",
@@ -209,10 +234,25 @@
   "pays": "PL",
   "ville": "Warsaw"
  },
+ "ES-0114": {
+  "nom": "Aeródromo \"Puente de Genave\"",
+  "pays": "ES",
+  "ville": ""
+ },
  "ESSB": {
   "nom": "Stockholm-Bromma Airport",
   "pays": "SE",
   "ville": "Stockholm"
+ },
+ "FR-0229": {
+  "nom": "Hôtel Ariana Heliport",
+  "pays": "FR",
+  "ville": "Aix-Les-Bains"
+ },
+ "FR-0633": {
+  "nom": "Mascar Airfield",
+  "pays": "FR",
+  "ville": ""
  },
  "GMME": {
   "nom": "Rabat-Salé Airport",
@@ -274,6 +314,16 @@
   "pays": "US",
   "ville": "Chicago"
  },
+ "KORL": {
+  "nom": "Orlando Executive Airport",
+  "pays": "US",
+  "ville": "Orlando"
+ },
+ "KPSM": {
+  "nom": "Portsmouth International Airport at Pease",
+  "pays": "US",
+  "ville": "Portsmouth"
+ },
  "KTEB": {
   "nom": "Teterboro Airport",
   "pays": "US",
@@ -293,6 +343,11 @@
   "nom": "Josep Tarradellas Barcelona-El Prat Airport",
   "pays": "ES",
   "ville": "Barcelona"
+ },
+ "LECU": {
+  "nom": "Madrid-Cuatro Vientos Airport",
+  "pays": "ES",
+  "ville": "Madrid"
  },
  "LEGE": {
   "nom": "Girona-Costa Brava Airport",
@@ -328,6 +383,11 @@
   "nom": "Valencia Airport",
   "pays": "ES",
   "ville": "Valencia"
+ },
+ "LFAT": {
+  "nom": "Le Touquet-Côte d'Opale Airport",
+  "pays": "FR",
+  "ville": "Le Touquet-Paris-Plage"
  },
  "LFBD": {
   "nom": "Bordeaux–Mérignac Airport",
@@ -404,6 +464,11 @@
   "pays": "FR",
   "ville": "Paris (Roissy-en-France"
  },
+ "LFPN": {
+  "nom": "Toussus-le-Noble Airport",
+  "pays": "FR",
+  "ville": "Toussus-le-Noble"
+ },
  "LFRB": {
   "nom": "Brest Bretagne airport",
   "pays": "FR",
@@ -418,6 +483,11 @@
   "nom": "Rennes-Saint-Jacques Airport",
   "pays": "FR",
   "ville": "Saint-Jacques-de-la-Lande"
+ },
+ "LFRQ": {
+  "nom": "Quimper-Cornouaille Airport",
+  "pays": "FR",
+  "ville": "Quimper/Pluguffan"
  },
  "LFRS": {
   "nom": "Nantes Atlantique Airport",
@@ -443,6 +513,11 @@
   "nom": "La Môle Airport",
   "pays": "FR",
   "ville": "Saint-Tropez"
+ },
+ "LGAV": {
+  "nom": "Athens Eleftherios Venizelos International Airport",
+  "pays": "GR",
+  "ville": "Spata-Artemida"
  },
  "LGTS": {
   "nom": "Thessaloniki Macedonia International Airport",
@@ -549,10 +624,20 @@
   "pays": "CH",
   "ville": "Agno"
  },
+ "LSZB": {
+  "nom": "Bern Airport",
+  "pays": "CH",
+  "ville": "Bern"
+ },
  "LSZH": {
   "nom": "Zürich Airport",
   "pays": "CH",
   "ville": "Zurich"
+ },
+ "LSZS": {
+  "nom": "Engadin Airport",
+  "pays": "CH",
+  "ville": "Samedan"
  },
  "LTAC": {
   "nom": "Esenboğa International Airport",
@@ -603,6 +688,11 @@
   "nom": "Sorocaba Airport",
   "pays": "BR",
   "ville": "Sorocaba"
+ },
+ "UGTB": {
+  "nom": "Tbilisi International Airport",
+  "pays": "GE",
+  "ville": "Tbilisi"
  },
  "ZGSZ": {
   "nom": "Shenzhen Bao'an International Airport",
