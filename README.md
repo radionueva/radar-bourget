@@ -81,7 +81,7 @@ la ligne « Type » affiche ce code.
 
 Liste fournie au départ, vérifiée et complétée :
 - **Dassault** : FA7X, FA8X, FA6X, FA50, F900, F2TH (Falcon 2000), F2TS (2000S/LXS)
-- **Bombardier** : GLEX (Global Express/6000/6500), GL5T, GL7T, CL30, CL35, CL60, LJ45, LJ60, LJ75
+- **Bombardier** : GLEX (Global Express/6000/6500), GL5T, GL7T (Global 7500/8000), GL8T (Global 8000), CL30, CL35, CL60, LJ45, LJ60, LJ75
 - **Gulfstream** : GLF4, GLF5 (G550), GLF6 (G650), GA5C (G500), GA6C (G600), GA7C (G700), GA8C (G800), G280, G150, GALX (G200)
 - **Embraer** : E50P (Phenom 100), E55P (Phenom 300), E35L (Legacy 600/650), E545 (Praetor 500), E550 (Praetor 600)
 - **Cessna** : C510, C525 (CJ/CJ1), C25M (M2), C25A, C25B, C25C (CJ2/CJ3/CJ4), C56X (Excel), C680 (Sovereign), C68A (Latitude), C700 (Longitude), C750 (Citation X)
