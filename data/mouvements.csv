@@ -530,3 +530,5 @@ date,heure_paris,immatriculation,indicatif,type,sens,aeroport,hex,source
 2026-12-14,23:39,F-HIBF,FHIBF,C510,départ,LFLC,39a025,opensky
 2026-12-14,23:44,9H-KIM,KFE854,FA8X,arrivée,,4d230c,opensky
 2026-12-15,04:58,F-GMTJ,ASJ01TJ,C510,départ,,393269,radar
+2026-12-15,08:26,C-GBDI,CGBDI,CL60,arrivée,,c047a3,radar
+2026-12-15,08:28,D-CFHZ,DWW026,E55P,départ,,3cce03,radar
