@@ -74,6 +74,11 @@
   "pays": "DE",
   "ville": "Mannheim"
  },
+ "EDLN": {
+  "nom": "Mönchengladbach Airport",
+  "pays": "DE",
+  "ville": "Mönchengladbach"
+ },
  "EDLP": {
   "nom": "Paderborn Lippstadt Airport",
   "pays": "DE",
@@ -88,6 +93,11 @@
   "nom": "Karlsruhe Baden-Baden Airport",
   "pays": "DE",
   "ville": "Rheinmünster"
+ },
+ "EDVE": {
+  "nom": "Braunschweig-Wolfsburg Airport",
+  "pays": "DE",
+  "ville": "Braunschweig"
  },
  "EGBP": {
   "nom": "Cotswold Airport",
@@ -118,6 +128,16 @@
   "nom": "London Luton Airport",
   "pays": "GB",
   "ville": "Luton"
+ },
+ "EGHH": {
+  "nom": "Bournemouth Airport",
+  "pays": "GB",
+  "ville": "Bournemouth"
+ },
+ "EGHI": {
+  "nom": "Southampton Airport",
+  "pays": "GB",
+  "ville": "Southampton"
  },
  "EGJJ": {
   "nom": "Jersey Airport",
@@ -234,15 +254,30 @@
   "pays": "PL",
   "ville": "Warsaw"
  },
+ "EPWR": {
+  "nom": "Copernicus Wrocław Airport",
+  "pays": "PL",
+  "ville": "Wrocław"
+ },
  "ES-0114": {
   "nom": "Aeródromo \"Puente de Genave\"",
   "pays": "ES",
   "ville": ""
  },
+ "ESSA": {
+  "nom": "Stockholm-Arlanda Airport",
+  "pays": "SE",
+  "ville": "Stockholm"
+ },
  "ESSB": {
   "nom": "Stockholm-Bromma Airport",
   "pays": "SE",
   "ville": "Stockholm"
+ },
+ "EYVI": {
+  "nom": "Vilnius International Airport",
+  "pays": "LT",
+  "ville": "Vilnius"
  },
  "FR-0229": {
   "nom": "Hôtel Ariana Heliport",
@@ -304,6 +339,11 @@
   "pays": "US",
   "ville": "Los Angeles"
  },
+ "KLGA": {
+  "nom": "LaGuardia Airport",
+  "pays": "US",
+  "ville": "New York"
+ },
  "KLIT": {
   "nom": "Bill & Hillary Clinton National Airport/Adams Field",
   "pays": "US",
@@ -318,6 +358,11 @@
   "nom": "Orlando Executive Airport",
   "pays": "US",
   "ville": "Orlando"
+ },
+ "KPBI": {
+  "nom": "President Donald J. Trump International Airport",
+  "pays": "US",
+  "ville": "West Palm Beach"
  },
  "KPSM": {
   "nom": "Portsmouth International Airport at Pease",
@@ -379,6 +424,11 @@
   "pays": "ES",
   "ville": "Málaga"
  },
+ "LEPA": {
+  "nom": "Palma de Mallorca Airport",
+  "pays": "ES",
+  "ville": "Palma de Mallorca"
+ },
  "LEVC": {
   "nom": "Valencia Airport",
   "pays": "ES",
@@ -403,6 +453,11 @@
   "nom": "Poitiers-Biard Airport",
   "pays": "FR",
   "ville": "Poitiers/Biard"
+ },
+ "LFBO": {
+  "nom": "Toulouse-Blagnac Airport",
+  "pays": "FR",
+  "ville": "Toulouse/Blagnac"
  },
  "LFBZ": {
   "nom": "Biarritz Pays Basque airport",
@@ -433,6 +488,11 @@
   "nom": "Clermont-Ferrand Auvergne airport",
   "pays": "FR",
   "ville": "Clermont-Ferrand"
+ },
+ "LFLL": {
+  "nom": "Lyon Saint-Exupéry Airport",
+  "pays": "FR",
+  "ville": "Colombier-Saugnieu"
  },
  "LFLS": {
   "nom": "Grenoble Alpes Isère Airport",
@@ -474,6 +534,11 @@
   "pays": "FR",
   "ville": "Brest"
  },
+ "LFRH": {
+  "nom": "Lorient South Brittany (Bretagne Sud) Airport",
+  "pays": "FR",
+  "ville": "Lorient/Lann/Bihoué"
+ },
  "LFRI": {
   "nom": "La Roche-sur-Yon Les Ajoncs Airport",
   "pays": "FR",
@@ -498,6 +563,11 @@
   "nom": "Saint-Brieuc-Armor Airport",
   "pays": "FR",
   "ville": "Trémuson"
+ },
+ "LFSB": {
+  "nom": "EuroAirport Basel–Mulhouse–Freiburg",
+  "pays": "FR",
+  "ville": "Bâle / Mulhouse"
  },
  "LFST": {
   "nom": "Strasbourg Airport",
@@ -679,6 +749,11 @@
   "pays": "QA",
   "ville": "Doha"
  },
+ "SBGL": {
+  "nom": "Rio de Janeiro Galeão – Tom Jobim International Airport",
+  "pays": "BR",
+  "ville": "Rio De Janeiro"
+ },
  "SBJH": {
   "nom": "São Paulo Catarina Executive Airport",
   "pays": "BR",
@@ -688,6 +763,11 @@
   "nom": "Sorocaba Airport",
   "pays": "BR",
   "ville": "Sorocaba"
+ },
+ "SKBO": {
+  "nom": "El Dorado International Airport",
+  "pays": "CO",
+  "ville": "Bogota"
  },
  "UGTB": {
   "nom": "Tbilisi International Airport",
