@@ -659,3 +659,6 @@ date,heure_paris,immatriculation,indicatif,type,sens,aeroport,hex,source
 2026-12-16,15:11,9H-VJN,VJT861,GLEX,arrivée,,4d20f6,radar
 2026-12-16,16:03,A7-CGM,QQE713,GLF6,arrivée,,06a1d1,radar
 2026-12-16,16:06,F-GOFX,DSO16FX,F900,arrivée,,3938b7,radar
+2026-12-16,16:36,D-BOOK,BFD16K,F2TH,arrivée,,3cbdeb,radar
+2026-12-16,16:41,F-HICM,OYO10,C510,arrivée,,39a04c,radar
+2026-12-16,16:43,F-HETA,FHETA,E55P,départ,,399260,radar
