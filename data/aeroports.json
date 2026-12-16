@@ -39,6 +39,11 @@
   "pays": "DE",
   "ville": "Berlin"
  },
+ "EDDC": {
+  "nom": "Dresden Airport",
+  "pays": "DE",
+  "ville": "Dresden"
+ },
  "EDDF": {
   "nom": "Frankfurt Main Airport",
   "pays": "DE",
@@ -89,6 +94,16 @@
   "pays": "DE",
   "ville": "Weeze"
  },
+ "EDLW": {
+  "nom": "Dortmund Airport",
+  "pays": "DE",
+  "ville": "Dortmund"
+ },
+ "EDNY": {
+  "nom": "Bodensee Airport Friedrichshafen",
+  "pays": "DE",
+  "ville": "Friedrichshafen"
+ },
  "EDSB": {
   "nom": "Karlsruhe Baden-Baden Airport",
   "pays": "DE",
@@ -138,6 +153,11 @@
   "nom": "Southampton Airport",
   "pays": "GB",
   "ville": "Southampton"
+ },
+ "EGJB": {
+  "nom": "Guernsey Airport",
+  "pays": "GG",
+  "ville": "Saint Peter Port"
  },
  "EGJJ": {
   "nom": "Jersey Airport",
@@ -244,10 +264,20 @@
   "pays": "LU",
   "ville": "Luxembourg"
  },
+ "ENGM": {
+  "nom": "Oslo Airport",
+  "pays": "NO",
+  "ville": "Oslo (Gardermoen)"
+ },
  "EPGD": {
   "nom": "Gdańsk Lech Wałęsa Airport",
   "pays": "PL",
   "ville": "Gdańsk"
+ },
+ "EPKK": {
+  "nom": "Kraków John Paul II International Airport",
+  "pays": "PL",
+  "ville": "Balice"
  },
  "EPWA": {
   "nom": "Warsaw Chopin Airport",
@@ -273,6 +303,11 @@
   "nom": "Stockholm-Bromma Airport",
   "pays": "SE",
   "ville": "Stockholm"
+ },
+ "EVRA": {
+  "nom": "Riga International Airport",
+  "pays": "LV",
+  "ville": "Riga"
  },
  "EYVI": {
   "nom": "Vilnius International Airport",
@@ -369,6 +404,11 @@
   "pays": "US",
   "ville": "Portsmouth"
  },
+ "KSTP": {
+  "nom": "Saint Paul Downtown Holman Field",
+  "pays": "US",
+  "ville": "Saint Paul"
+ },
  "KTEB": {
   "nom": "Teterboro Airport",
   "pays": "US",
@@ -383,6 +423,11 @@
   "nom": "McGhee Tyson Airport",
   "pays": "US",
   "ville": "Knoxville/Maryville"
+ },
+ "LBSF": {
+  "nom": "Sofia Airport",
+  "pays": "BG",
+  "ville": "Sofia"
  },
  "LEBL": {
   "nom": "Josep Tarradellas Barcelona-El Prat Airport",
@@ -424,6 +469,11 @@
   "pays": "ES",
   "ville": "Málaga"
  },
+ "LEMU": {
+  "nom": "Muchamiel Airfield",
+  "pays": "ES",
+  "ville": "Muchamiel"
+ },
  "LEPA": {
   "nom": "Palma de Mallorca Airport",
   "pays": "ES",
@@ -433,6 +483,11 @@
   "nom": "Valencia Airport",
   "pays": "ES",
   "ville": "Valencia"
+ },
+ "LEZL": {
+  "nom": "Seville Airport",
+  "pays": "ES",
+  "ville": "Seville"
  },
  "LFAT": {
   "nom": "Le Touquet-Côte d'Opale Airport",
@@ -468,6 +523,11 @@
   "nom": "Colmar Houssen airport",
   "pays": "FR",
   "ville": "Colmar"
+ },
+ "LFJL": {
+  "nom": "Metz-Nancy-Lorraine Airport",
+  "pays": "FR",
+  "ville": "Goin"
  },
  "LFJR": {
   "nom": "Angers Marcé airport",
@@ -514,6 +574,11 @@
   "pays": "FR",
   "ville": "Nice"
  },
+ "LFMZ": {
+  "nom": "Lézignan-Corbières Airfield",
+  "pays": "FR",
+  "ville": "Lézignan-Corbières"
+ },
  "LFPB": {
   "nom": "Paris-Le Bourget International Airport",
   "pays": "FR",
@@ -543,6 +608,11 @@
   "nom": "La Roche-sur-Yon Les Ajoncs Airport",
   "pays": "FR",
   "ville": "La Roche-sur-Yon"
+ },
+ "LFRK": {
+  "nom": "Caen Carpiquet airport",
+  "pays": "FR",
+  "ville": "Caen"
  },
  "LFRN": {
   "nom": "Rennes-Saint-Jacques Airport",
@@ -589,6 +659,16 @@
   "pays": "GR",
   "ville": "Spata-Artemida"
  },
+ "LGEL": {
+  "nom": "Elefsis Air Base",
+  "pays": "GR",
+  "ville": "Elefsina"
+ },
+ "LGKR": {
+  "nom": "Corfu Ioannis Kapodistrias International Airport",
+  "pays": "GR",
+  "ville": "Kerkyra (Corfu)"
+ },
  "LGTS": {
   "nom": "Thessaloniki Macedonia International Airport",
   "pays": "GR",
@@ -618,6 +698,11 @@
   "nom": "Milano Linate Airport",
   "pays": "IT",
   "ville": "Segrate (MI)"
+ },
+ "LIMZ": {
+  "nom": "Cuneo International Airport",
+  "pays": "IT",
+  "ville": "Levaldigi (CN)"
  },
  "LIPB": {
   "nom": "Bolzano Airport",
@@ -674,6 +759,16 @@
   "pays": "PT",
   "ville": "Cascais"
  },
+ "LPPR": {
+  "nom": "Francisco de Sá Carneiro Airport",
+  "pays": "PT",
+  "ville": "Porto"
+ },
+ "LRIA": {
+  "nom": "Iaşi International Airport",
+  "pays": "RO",
+  "ville": "Iaşi"
+ },
  "LSGG": {
   "nom": "Geneva International Airport",
   "pays": "CH",
@@ -703,6 +798,16 @@
   "nom": "Zürich Airport",
   "pays": "CH",
   "ville": "Zurich"
+ },
+ "LSZM": {
+  "nom": "Mollis Airfield",
+  "pays": "CH",
+  "ville": "Mollis"
+ },
+ "LSZR": {
+  "nom": "Sankt Gallen Altenrhein Airport",
+  "pays": "CH",
+  "ville": "St. Gallen"
  },
  "LSZS": {
   "nom": "Engadin Airport",
