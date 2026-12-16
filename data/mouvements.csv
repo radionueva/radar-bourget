@@ -652,3 +652,6 @@ date,heure_paris,immatriculation,indicatif,type,sens,aeroport,hex,source
 2026-12-16,10:11,N189QS,,GL7T,arrivée,,a1638a,radar
 2026-12-16,11:01,P4-JIMI2,P4JIMI2,CL35,arrivée,,484363,radar
 2026-12-16,11:05,VP-CVK,VPCVK,GLF5,arrivée,,40007f,radar
+2026-12-16,13:17,D-IBRN,MCK309,C25A,départ,,3e1bb3,radar
+2026-12-16,13:17,F-HGLG,FHGLG,LJ75,arrivée,,399966,radar
+2026-12-16,13:22,C-FLMK,CFLMK,GLEX,arrivée,,c01e4f,radar
