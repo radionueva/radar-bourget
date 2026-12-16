@@ -538,3 +538,5 @@ date,heure_paris,immatriculation,indicatif,type,sens,aeroport,hex,source
 2026-12-15,17:36,9H-VTD,VJT993,GLEX,arrivée,,4d2155,radar
 2026-12-15,20:06,CS-LTK,NJE116B,C68A,arrivée,,49328b,radar
 2026-12-15,21:30,N888XM,N888XM,GLF6,départ,,ac3da6,radar
+2026-12-16,04:52,N3CP,N3CP,GA8C,arrivée,,a31ae0,radar
+2026-12-16,04:53,N3CP,N3CP,GA8C,départ,,a31ae0,radar
