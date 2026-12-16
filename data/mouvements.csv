@@ -644,3 +644,4 @@ date,heure_paris,immatriculation,indicatif,type,sens,aeroport,hex,source
 2026-12-15,23:35,CS-LTV,NJE549G,C68A,arrivée,LPPR,493296,opensky
 2026-12-16,04:52,N3CP,N3CP,GA8C,arrivée,,a31ae0,radar
 2026-12-16,04:53,N3CP,N3CP,GA8C,départ,,a31ae0,radar
+2026-12-16,08:10,LX-PCI,JFA91B,PC24,arrivée,,4d02d9,radar
