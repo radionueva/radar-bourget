@@ -767,3 +767,4 @@ date,heure_paris,immatriculation,indicatif,type,sens,aeroport,hex,source
 2026-12-16,23:01,CS-CHQ,NJE490T,CL35,arrivée,LFLY,490d11,opensky
 2026-12-16,23:37,CS-PHH,NJE686E,E55P,arrivée,LFMN,494108,opensky
 2026-12-17,09:06,CS-LAS,NJE6FA,C68A,départ,,493033,radar
+2026-12-17,09:59,F-HLYS,IXR8X,FA8X,arrivée,,39af12,radar
