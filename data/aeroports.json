@@ -1,8 +1,18 @@
 {
+ "BIKF": {
+  "nom": "Keflavik International Airport",
+  "pays": "IS",
+  "ville": "Reykjavík"
+ },
  "BR-2377": {
   "nom": "Fazenda Ipanema Airport",
   "pays": "BR",
   "ville": "Iperó"
+ },
+ "CH-0002": {
+  "nom": "Croix de Coeur Altiport",
+  "pays": "CH",
+  "ville": "Riddes"
  },
  "CYUL": {
   "nom": "Montreal / Pierre Elliott Trudeau International Airport",
@@ -99,6 +109,11 @@
   "pays": "DE",
   "ville": "Dortmund"
  },
+ "EDMO": {
+  "nom": "Oberpfaffenhofen Airport",
+  "pays": "DE",
+  "ville": "Weßling"
+ },
  "EDNY": {
   "nom": "Bodensee Airport Friedrichshafen",
   "pays": "DE",
@@ -108,6 +123,11 @@
   "nom": "Karlsruhe Baden-Baden Airport",
   "pays": "DE",
   "ville": "Rheinmünster"
+ },
+ "EDTM": {
+  "nom": "Mengen-Hohentengen Airfield",
+  "pays": "DE",
+  "ville": "Mengen"
  },
  "EDVE": {
   "nom": "Braunschweig-Wolfsburg Airport",
@@ -178,6 +198,11 @@
   "nom": "Farnborough Airport",
   "pays": "GB",
   "ville": "Farnborough"
+ },
+ "EGNJ": {
+  "nom": "Humberside Airport",
+  "pays": "GB",
+  "ville": "Grimsby"
  },
  "EGNM": {
   "nom": "Leeds Bradford Airport",
@@ -259,6 +284,11 @@
   "pays": "DK",
   "ville": "Odense"
  },
+ "EKRK": {
+  "nom": "Copenhagen Roskilde Airport",
+  "pays": "DK",
+  "ville": "Roskilde"
+ },
  "ELLX": {
   "nom": "Luxembourg-Findel International Airport",
   "pays": "LU",
@@ -278,6 +308,11 @@
   "nom": "Kraków John Paul II International Airport",
   "pays": "PL",
   "ville": "Balice"
+ },
+ "EPKT": {
+  "nom": "Katowice Wojciech Korfanty International Airport",
+  "pays": "PL",
+  "ville": "Katowice"
  },
  "EPWA": {
   "nom": "Warsaw Chopin Airport",
@@ -354,6 +389,21 @@
   "pays": "US",
   "ville": "Boston"
  },
+ "KCXO": {
+  "nom": "Conroe-North Houston Regional Airport",
+  "pays": "US",
+  "ville": "Houston"
+ },
+ "KFLL": {
+  "nom": "Fort Lauderdale Hollywood International Airport",
+  "pays": "US",
+  "ville": "Fort Lauderdale"
+ },
+ "KFXE": {
+  "nom": "Fort Lauderdale Executive Airport",
+  "pays": "US",
+  "ville": "Fort Lauderdale"
+ },
  "KHOU": {
   "nom": "William P. Hobby Airport",
   "pays": "US",
@@ -388,6 +438,11 @@
   "nom": "Chicago Midway International Airport",
   "pays": "US",
   "ville": "Chicago"
+ },
+ "KMMU": {
+  "nom": "Morristown Municipal Airport",
+  "pays": "US",
+  "ville": "Morristown"
  },
  "KORL": {
   "nom": "Orlando Executive Airport",
@@ -429,6 +484,11 @@
   "pays": "BG",
   "ville": "Sofia"
  },
+ "LCPH": {
+  "nom": "Paphos International Airport",
+  "pays": "CY",
+  "ville": "Paphos"
+ },
  "LEBL": {
   "nom": "Josep Tarradellas Barcelona-El Prat Airport",
   "pays": "ES",
@@ -454,6 +514,11 @@
   "pays": "ES",
   "ville": "Torre de Juan Abad"
  },
+ "LEJR": {
+  "nom": "Jerez Airport",
+  "pays": "ES",
+  "ville": "Jerez de la Frontera"
+ },
  "LELL": {
   "nom": "Sabadell Airfield",
   "pays": "ES",
@@ -478,6 +543,11 @@
   "nom": "Palma de Mallorca Airport",
   "pays": "ES",
   "ville": "Palma de Mallorca"
+ },
+ "LERL": {
+  "nom": "Ciudad Real International Airport",
+  "pays": "ES",
+  "ville": "Ciudad Real"
  },
  "LEVC": {
   "nom": "Valencia Airport",
@@ -519,6 +589,16 @@
   "pays": "FR",
   "ville": "Biarritz"
  },
+ "LFCK": {
+  "nom": "Castres Mazamet Airport",
+  "pays": "FR",
+  "ville": "Castres"
+ },
+ "LFEK": {
+  "nom": "Issoudun Le Fay Airfield",
+  "pays": "FR",
+  "ville": "Saint-Aubin"
+ },
  "LFGA": {
   "nom": "Colmar Houssen airport",
   "pays": "FR",
@@ -533,6 +613,11 @@
   "nom": "Angers Marcé airport",
   "pays": "FR",
   "ville": "Angers"
+ },
+ "LFKJ": {
+  "nom": "Ajaccio Napoléon Bonaparte airport",
+  "pays": "FR",
+  "ville": "Ajaccio"
  },
  "LFLA": {
   "nom": "Auxerre Branches airport",
@@ -549,6 +634,11 @@
   "pays": "FR",
   "ville": "Clermont-Ferrand"
  },
+ "LFLD": {
+  "nom": "Bourges airport",
+  "pays": "FR",
+  "ville": "Bourges"
+ },
  "LFLL": {
   "nom": "Lyon Saint-Exupéry Airport",
   "pays": "FR",
@@ -558,6 +648,16 @@
   "nom": "Grenoble Alpes Isère Airport",
   "pays": "FR",
   "ville": "Grenoble"
+ },
+ "LFLX": {
+  "nom": "Châteauroux Déols airport",
+  "pays": "FR",
+  "ville": "Châteauroux"
+ },
+ "LFLY": {
+  "nom": "Lyon Bron Airport",
+  "pays": "FR",
+  "ville": "Chassieu"
  },
  "LFMD": {
   "nom": "Cannes Mandelieu Airport",
@@ -573,6 +673,11 @@
   "nom": "Nice-Côte d'Azur Airport",
   "pays": "FR",
   "ville": "Nice"
+ },
+ "LFMQ": {
+  "nom": "Le Castellet Airport",
+  "pays": "FR",
+  "ville": "Le Castellet"
  },
  "LFMZ": {
   "nom": "Lézignan-Corbières Airfield",
@@ -633,6 +738,11 @@
   "nom": "Saint-Brieuc-Armor Airport",
   "pays": "FR",
   "ville": "Trémuson"
+ },
+ "LFRU": {
+  "nom": "Morlaix-Ploujean Airport",
+  "pays": "FR",
+  "ville": "Morlaix/Ploujean"
  },
  "LFSB": {
   "nom": "EuroAirport Basel–Mulhouse–Freiburg",
@@ -769,6 +879,11 @@
   "pays": "RO",
   "ville": "Iaşi"
  },
+ "LSGC": {
+  "nom": "Les Eplatures Airport",
+  "pays": "CH",
+  "ville": "La Chaux-de-Fonds"
+ },
  "LSGG": {
   "nom": "Geneva International Airport",
   "pays": "CH",
@@ -843,6 +958,11 @@
   "nom": "Marka International (Amman Civil) Airport",
   "pays": "JO",
   "ville": "Amman"
+ },
+ "OMAF": {
+  "nom": "Futaysi Airport",
+  "pays": "AE",
+  "ville": "Al Futaisi"
  },
  "OMDW": {
   "nom": "Al Maktoum International Airport",
