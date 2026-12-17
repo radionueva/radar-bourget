@@ -777,3 +777,5 @@ date,heure_paris,immatriculation,indicatif,type,sens,aeroport,hex,source
 2026-12-17,14:45,N1900W,N1900W,GA6C,départ,,a16a98,radar
 2026-12-17,16:15,CS-PHF,NJE495E,E55P,arrivée,,494106,radar
 2026-12-17,16:20,9H-FOM,LWG20A,E50P,arrivée,,4d2091,radar
+2026-12-17,17:04,D-COGA,ECA3GA,C25B,arrivée,,3ce594,radar
+2026-12-17,17:07,LX-PCG,,PC24,départ,,4d02e0,radar
