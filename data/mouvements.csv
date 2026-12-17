@@ -775,3 +775,5 @@ date,heure_paris,immatriculation,indicatif,type,sens,aeroport,hex,source
 2026-12-17,14:40,LX-PAK,JFA79H,GLEX,arrivée,,4d02e2,radar
 2026-12-17,14:43,F-HILY,ASJ10LY,C510,départ,,39a178,radar
 2026-12-17,14:45,N1900W,N1900W,GA6C,départ,,a16a98,radar
+2026-12-17,16:15,CS-PHF,NJE495E,E55P,arrivée,,494106,radar
+2026-12-17,16:20,9H-FOM,LWG20A,E50P,arrivée,,4d2091,radar
