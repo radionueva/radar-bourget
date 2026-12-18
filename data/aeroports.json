@@ -79,6 +79,11 @@
   "pays": "DE",
   "ville": "Munich"
  },
+ "EDDS": {
+  "nom": "Stuttgart Airport",
+  "pays": "DE",
+  "ville": "Stuttgart"
+ },
  "EDDV": {
   "nom": "Hannover Airport",
   "pays": "DE",
@@ -119,6 +124,11 @@
   "pays": "DE",
   "ville": "Friedrichshafen"
  },
+ "EDRK": {
+  "nom": "Koblenz-Winningen Airfield",
+  "pays": "DE",
+  "ville": "Koblenz"
+ },
  "EDSB": {
   "nom": "Karlsruhe Baden-Baden Airport",
   "pays": "DE",
@@ -133,6 +143,11 @@
   "nom": "Braunschweig-Wolfsburg Airport",
   "pays": "DE",
   "ville": "Braunschweig"
+ },
+ "EFKT": {
+  "nom": "Kittilä International Airport",
+  "pays": "FI",
+  "ville": "Kittilä"
  },
  "EGBP": {
   "nom": "Cotswold Airport",
@@ -198,6 +213,11 @@
   "nom": "Farnborough Airport",
   "pays": "GB",
   "ville": "Farnborough"
+ },
+ "EGMC": {
+  "nom": "London Southend Airport",
+  "pays": "GB",
+  "ville": "Southend-on-Sea"
  },
  "EGNJ": {
   "nom": "Humberside Airport",
@@ -269,6 +289,11 @@
   "pays": "NL",
   "ville": "Rotterdam"
  },
+ "EICK": {
+  "nom": "Cork International Airport",
+  "pays": "IE",
+  "ville": "Cork"
+ },
  "EIDW": {
   "nom": "Dublin Airport",
   "pays": "IE",
@@ -329,6 +354,16 @@
   "pays": "ES",
   "ville": ""
  },
+ "ES-0120": {
+  "nom": "Villafranca de Cordoba",
+  "pays": "ES",
+  "ville": ""
+ },
+ "ESGG": {
+  "nom": "Göteborg Landvetter Airport",
+  "pays": "SE",
+  "ville": "Göteborg"
+ },
  "ESSA": {
   "nom": "Stockholm-Arlanda Airport",
   "pays": "SE",
@@ -379,6 +414,11 @@
   "pays": "IT",
   "ville": "Samolaco (SO)"
  },
+ "IT-0494": {
+  "nom": "Il Gruccione Airfield",
+  "pays": "IT",
+  "ville": "Collesalvetti (LI)"
+ },
  "KBGR": {
   "nom": "Bangor International Airport",
   "pays": "US",
@@ -398,6 +438,11 @@
   "nom": "Fort Lauderdale Hollywood International Airport",
   "pays": "US",
   "ville": "Fort Lauderdale"
+ },
+ "KFRG": {
+  "nom": "Republic Airport",
+  "pays": "US",
+  "ville": "East Farmingdale"
  },
  "KFXE": {
   "nom": "Fort Lauderdale Executive Airport",
@@ -458,6 +503,16 @@
   "nom": "Portsmouth International Airport at Pease",
   "pays": "US",
   "ville": "Portsmouth"
+ },
+ "KSFO": {
+  "nom": "San Francisco International Airport",
+  "pays": "US",
+  "ville": "San Francisco"
+ },
+ "KSGR": {
+  "nom": "Sugar Land Regional Airport",
+  "pays": "US",
+  "ville": "Houston"
  },
  "KSTP": {
   "nom": "Saint Paul Downtown Holman Field",
@@ -549,6 +604,11 @@
   "pays": "ES",
   "ville": "Ciudad Real"
  },
+ "LESO": {
+  "nom": "San Sebastián Airport",
+  "pays": "ES",
+  "ville": "Hondarribia"
+ },
  "LEVC": {
   "nom": "Valencia Airport",
   "pays": "ES",
@@ -603,6 +663,11 @@
   "nom": "Colmar Houssen airport",
   "pays": "FR",
   "ville": "Colmar"
+ },
+ "LFIX": {
+  "nom": "Itxassou Airfield",
+  "pays": "FR",
+  "ville": ""
  },
  "LFJL": {
   "nom": "Metz-Nancy-Lorraine Airport",
@@ -789,6 +854,11 @@
   "pays": "HU",
   "ville": "Budapest"
  },
+ "LIBP": {
+  "nom": "Abruzzo Airport",
+  "pays": "IT",
+  "ville": "Pescara"
+ },
  "LIMC": {
   "nom": "Milan Malpensa International Airport",
   "pays": "IT",
@@ -824,6 +894,11 @@
   "pays": "IT",
   "ville": "Caselle (VR)"
  },
+ "LIPZ": {
+  "nom": "Venice Marco Polo Airport",
+  "pays": "IT",
+  "ville": "Venezia (VE)"
+ },
  "LIRA": {
   "nom": "Ciampino–G. B. Pastine International Airport",
   "pays": "IT",
@@ -849,6 +924,11 @@
   "pays": "IL",
   "ville": "Tel Aviv"
  },
+ "LOWI": {
+  "nom": "Innsbruck Airport",
+  "pays": "AT",
+  "ville": "Innsbruck"
+ },
  "LOWL": {
   "nom": "Linz-Hörsching Airport",
   "pays": "AT",
@@ -868,6 +948,11 @@
   "nom": "Cascais Airport",
   "pays": "PT",
   "ville": "Cascais"
+ },
+ "LPFR": {
+  "nom": "Faro - Gago Coutinho International Airport",
+  "pays": "PT",
+  "ville": "Faro"
  },
  "LPPR": {
   "nom": "Francisco de Sá Carneiro Airport",
@@ -953,6 +1038,16 @@
   "nom": "M. R. Štefánik Airport",
   "pays": "SK",
   "ville": "Bratislava"
+ },
+ "MMTO": {
+  "nom": "Adolfo López Mateos International Airport",
+  "pays": "MX",
+  "ville": "Toluca"
+ },
+ "MN92": {
+  "nom": "Lennartson Airport",
+  "pays": "US",
+  "ville": "Proctor"
  },
  "OJAM": {
   "nom": "Marka International (Amman Civil) Airport",
