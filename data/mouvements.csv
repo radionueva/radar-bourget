@@ -892,3 +892,6 @@ date,heure_paris,immatriculation,indicatif,type,sens,aeroport,hex,source
 2026-12-18,01:16,N770KS,N770KS,GLF4,arrivée,,aa69f9,radar
 2026-12-18,10:21,9H-IFX,FJO62L,E550,arrivée,,4d2342,radar
 2026-12-18,11:19,XA-PTR,XAPTR,GLF5,arrivée,,0d11d5,radar
+2026-12-18,11:58,PH-CGV,MMD6446,F2TH,arrivée,,48607f,radar
+2026-12-18,11:59,PH-CGV,MMD6446,F2TH,départ,,48607f,radar
+2026-12-18,12:00,CN-SAH,CNSAH,GL7T,arrivée,,0201cf,radar
