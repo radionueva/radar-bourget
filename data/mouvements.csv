@@ -891,3 +891,4 @@ date,heure_paris,immatriculation,indicatif,type,sens,aeroport,hex,source
 2026-12-17,23:52,I-MOFI,SIO618,F2TH,arrivée,LIML,30047d,opensky
 2026-12-18,01:16,N770KS,N770KS,GLF4,arrivée,,aa69f9,radar
 2026-12-18,10:21,9H-IFX,FJO62L,E550,arrivée,,4d2342,radar
+2026-12-18,11:19,XA-PTR,XAPTR,GLF5,arrivée,,0d11d5,radar
