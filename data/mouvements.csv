@@ -1016,3 +1016,5 @@ date,heure_paris,immatriculation,indicatif,type,sens,aeroport,hex,source
 2026-12-19,13:44,N795CP,N795CP,GA6C,départ,,aacad8,radar
 2026-12-19,15:00,N750KD,N750KD,GL7T,arrivée,,aa1aee,radar
 2026-12-19,15:06,SX-JRB,RJB302,C56X,arrivée,,46aa42,radar
+2026-12-19,15:32,9H-J4K,AJD214K,C68A,départ,,4d214f,radar
+2026-12-19,15:32,9H-XOC,VJT607,C56X,arrivée,,4d2361,radar
