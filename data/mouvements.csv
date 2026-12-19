@@ -1005,3 +1005,4 @@ date,heure_paris,immatriculation,indicatif,type,sens,aeroport,hex,source
 2026-12-18,22:54,CN-KAM,CNKAM,GLEX,arrivée,,0201ac,opensky
 2026-12-18,23:25,T7-AFZ,T7AFZ,GL7T,arrivée,OMDW,500494,opensky
 2026-12-19,09:14,CS-PHX,NJE5EG,E55P,arrivée,,494118,radar
+2026-12-19,10:32,9H-VJE,VJT741,GLEX,arrivée,,4d2089,radar
