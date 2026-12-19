@@ -1020,3 +1020,5 @@ date,heure_paris,immatriculation,indicatif,type,sens,aeroport,hex,source
 2026-12-19,15:32,9H-XOC,VJT607,C56X,arrivée,,4d2361,radar
 2026-12-19,15:59,XA-BZN,XABZN,CL30,arrivée,,0d1004,radar
 2026-12-19,16:02,CS-PJD,NJE3FD,E55P,arrivée,,494144,radar
+2026-12-19,16:58,CS-PJC,NJE596B,E55P,arrivée,,494143,radar
+2026-12-19,17:00,CS-PJD,NJE3FD,E55P,départ,,494144,radar
