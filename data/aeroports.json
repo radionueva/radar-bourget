@@ -144,6 +144,11 @@
   "pays": "DE",
   "ville": "Braunschweig"
  },
+ "EDXW": {
+  "nom": "Westerland Sylt Airport",
+  "pays": "DE",
+  "ville": "Sylt"
+ },
  "EFKT": {
   "nom": "Kittilä International Airport",
   "pays": "FI",
@@ -269,6 +274,11 @@
   "pays": "GB",
   "ville": "Northolt"
  },
+ "EGXG": {
+  "nom": "Leeds East Airport",
+  "pays": "GB",
+  "ville": "Tadcaster"
+ },
  "EHAM": {
   "nom": "Amsterdam Airport Schiphol",
   "pays": "NL",
@@ -303,6 +313,11 @@
   "nom": "Ireland West Airport Knock",
   "pays": "IE",
   "ville": "Charlestown"
+ },
+ "EINN": {
+  "nom": "Shannon Airport",
+  "pays": "IE",
+  "ville": "Shannon"
  },
  "EKOD": {
   "nom": "Odense Hans Christian Andersen Airport",
@@ -394,6 +409,11 @@
   "pays": "FR",
   "ville": ""
  },
+ "FR-0645": {
+  "nom": "Saint Pée sur Nivelle Airfield",
+  "pays": "FR",
+  "ville": ""
+ },
  "GMME": {
   "nom": "Rabat-Salé Airport",
   "pays": "MA",
@@ -408,6 +428,11 @@
   "nom": "Zuwarah International Airport",
   "pays": "LY",
   "ville": "Zuwarah"
+ },
+ "IT-0010": {
+  "nom": "Calatabiano (Aviosuperficie Angelo D'Arrigo)",
+  "pays": "IT",
+  "ville": "Calatabiano (CT)"
  },
  "IT-0085": {
   "nom": "Samolaco Airfield",
@@ -539,10 +564,20 @@
   "pays": "BG",
   "ville": "Sofia"
  },
+ "LCLK": {
+  "nom": "Larnaca International Airport",
+  "pays": "CY",
+  "ville": "Larnaca"
+ },
  "LCPH": {
   "nom": "Paphos International Airport",
   "pays": "CY",
   "ville": "Paphos"
+ },
+ "LEAL": {
+  "nom": "Alicante-Elche Miguel Hernández Airport",
+  "pays": "ES",
+  "ville": "Alicante"
  },
  "LEBL": {
   "nom": "Josep Tarradellas Barcelona-El Prat Airport",
@@ -624,6 +659,11 @@
   "pays": "FR",
   "ville": "Le Touquet-Paris-Plage"
  },
+ "LFAV": {
+  "nom": "Valenciennes-Denain Airfield",
+  "pays": "FR",
+  "ville": "Prouvy"
+ },
  "LFBD": {
   "nom": "Bordeaux–Mérignac Airport",
   "pays": "FR",
@@ -704,10 +744,20 @@
   "pays": "FR",
   "ville": "Bourges"
  },
+ "LFLE": {
+  "nom": "Chambéry Challes-les-Eaux Airfield",
+  "pays": "FR",
+  "ville": "Barby"
+ },
  "LFLL": {
   "nom": "Lyon Saint-Exupéry Airport",
   "pays": "FR",
   "ville": "Colombier-Saugnieu"
+ },
+ "LFLP": {
+  "nom": "Annecy Meythet airport",
+  "pays": "FR",
+  "ville": "Annecy"
  },
  "LFLS": {
   "nom": "Grenoble Alpes Isère Airport",
@@ -748,6 +798,11 @@
   "nom": "Lézignan-Corbières Airfield",
   "pays": "FR",
   "ville": "Lézignan-Corbières"
+ },
+ "LFOK": {
+  "nom": "Chalons Vatry airport",
+  "pays": "FR",
+  "ville": "Chalons en Champagne"
  },
  "LFPB": {
   "nom": "Paris-Le Bourget International Airport",
@@ -859,6 +914,11 @@
   "pays": "IT",
   "ville": "Pescara"
  },
+ "LIBR": {
+  "nom": "Brindisi Airport",
+  "pays": "IT",
+  "ville": "Brindisi"
+ },
  "LIMC": {
   "nom": "Milan Malpensa International Airport",
   "pays": "IT",
@@ -879,6 +939,11 @@
   "pays": "IT",
   "ville": "Segrate (MI)"
  },
+ "LIMP": {
+  "nom": "Parma Airport",
+  "pays": "IT",
+  "ville": "Parma (PR)"
+ },
  "LIMZ": {
   "nom": "Cuneo International Airport",
   "pays": "IT",
@@ -888,6 +953,11 @@
   "nom": "Bolzano Airport",
   "pays": "IT",
   "ville": "Bolzano (BZ)"
+ },
+ "LIPO": {
+  "nom": "Brescia Gabriele d'Annunzio Airport",
+  "pays": "IT",
+  "ville": "Montichiari (BS)"
  },
  "LIPX": {
   "nom": "Verona Villafranca Valerio Catullo Airport",
@@ -913,6 +983,11 @@
   "nom": "Perugia San Francesco d'Assisi – Umbria International Airport",
   "pays": "IT",
   "ville": "Perugia (PG)"
+ },
+ "LKKV": {
+  "nom": "Karlovy Vary Airport",
+  "pays": "CZ",
+  "ville": "Karlovy Vary"
  },
  "LKPR": {
   "nom": "Václav Havel Airport Prague",
@@ -1038,6 +1113,11 @@
   "nom": "M. R. Štefánik Airport",
   "pays": "SK",
   "ville": "Bratislava"
+ },
+ "MM35": {
+  "nom": "Santa Barbara Municipal Airport",
+  "pays": "MX",
+  "ville": "Pungarabato"
  },
  "MMTO": {
   "nom": "Adolfo López Mateos International Airport",
