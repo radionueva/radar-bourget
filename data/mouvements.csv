@@ -1120,3 +1120,5 @@ date,heure_paris,immatriculation,indicatif,type,sens,aeroport,hex,source
 2026-12-20,11:17,N819SS,N819SS,GLF5,arrivée,,ab2c6c,radar
 2026-12-20,11:49,XA-KAR,XAKAR,GA5C,arrivée,,0d0fdc,radar
 2026-12-20,15:39,VP-BXB,VPBXB,GLF6,départ,,4242d2,radar
+2026-12-20,18:42,OE-FPP,GAC706R,C510,arrivée,,440806,radar
+2026-12-20,18:47,CS-LTU,NJE6WA,C68A,arrivée,,493295,radar
