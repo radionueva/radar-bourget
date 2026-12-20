@@ -1,4 +1,9 @@
 {
+ "23N": {
+  "nom": "Bayport Aerodrome",
+  "pays": "US",
+  "ville": "Bayport"
+ },
  "BIKF": {
   "nom": "Keflavik International Airport",
   "pays": "IS",
@@ -78,6 +83,16 @@
   "nom": "Munich Airport",
   "pays": "DE",
   "ville": "Munich"
+ },
+ "EDDN": {
+  "nom": "Nuremberg Airport",
+  "pays": "DE",
+  "ville": "Nuremberg"
+ },
+ "EDDP": {
+  "nom": "Leipzig/Halle Airport",
+  "pays": "DE",
+  "ville": "Schkeuditz"
  },
  "EDDS": {
   "nom": "Stuttgart Airport",
@@ -224,6 +239,11 @@
   "pays": "GB",
   "ville": "Southend-on-Sea"
  },
+ "EGNH": {
+  "nom": "Blackpool Airport",
+  "pays": "GB",
+  "ville": "Blackpool"
+ },
  "EGNJ": {
   "nom": "Humberside Airport",
   "pays": "GB",
@@ -238,6 +258,11 @@
   "nom": "Hawarden Airport",
   "pays": "GB",
   "ville": "Broughton"
+ },
+ "EGNT": {
+  "nom": "Newcastle International Airport",
+  "pays": "GB",
+  "ville": "Newcastle upon Tyne"
  },
  "EGNX": {
   "nom": "East Midlands Airport",
@@ -489,6 +514,11 @@
   "pays": "US",
   "ville": "East Hampton"
  },
+ "KIAH": {
+  "nom": "George Bush Intercontinental Airport",
+  "pays": "US",
+  "ville": "Houston"
+ },
  "KLAX": {
   "nom": "Los Angeles International Airport",
   "pays": "US",
@@ -513,6 +543,11 @@
   "nom": "Morristown Municipal Airport",
   "pays": "US",
   "ville": "Morristown"
+ },
+ "KOPF": {
+  "nom": "Miami-Opa Locka Executive Airport",
+  "pays": "US",
+  "ville": "Miami"
  },
  "KORL": {
   "nom": "Orlando Executive Airport",
@@ -578,6 +613,11 @@
   "nom": "Alicante-Elche Miguel Hernández Airport",
   "pays": "ES",
   "ville": "Alicante"
+ },
+ "LEBB": {
+  "nom": "Bilbao Airport",
+  "pays": "ES",
+  "ville": "Bilbao"
  },
  "LEBL": {
   "nom": "Josep Tarradellas Barcelona-El Prat Airport",
@@ -864,6 +904,11 @@
   "pays": "FR",
   "ville": "Morlaix/Ploujean"
  },
+ "LFRV": {
+  "nom": "Vannes-Meucon Airport",
+  "pays": "FR",
+  "ville": "Vannes/Meucon"
+ },
  "LFSB": {
   "nom": "EuroAirport Basel–Mulhouse–Freiburg",
   "pays": "FR",
@@ -954,6 +999,11 @@
   "pays": "IT",
   "ville": "Bolzano (BZ)"
  },
+ "LIPE": {
+  "nom": "Bologna Guglielmo Marconi Airport",
+  "pays": "IT",
+  "ville": "Bologna"
+ },
  "LIPO": {
   "nom": "Brescia Gabriele d'Annunzio Airport",
   "pays": "IT",
@@ -998,6 +1048,11 @@
   "nom": "Ben Gurion International Airport",
   "pays": "IL",
   "ville": "Tel Aviv"
+ },
+ "LMML": {
+  "nom": "Malta International Airport",
+  "pays": "MT",
+  "ville": "Valletta"
  },
  "LOWI": {
   "nom": "Innsbruck Airport",
@@ -1099,6 +1154,11 @@
   "pays": "TR",
   "ville": "Istanbul(Bakırköy)"
  },
+ "LTFM": {
+  "nom": "İstanbul Airport",
+  "pays": "TR",
+  "ville": "Istanbul"
+ },
  "LUKK": {
   "nom": "Chişinău International Airport",
   "pays": "MD",
@@ -1173,6 +1233,21 @@
   "nom": "Tbilisi International Airport",
   "pays": "GE",
   "ville": "Tbilisi"
+ },
+ "W20": {
+  "nom": "Moses Lake Municipal Airport",
+  "pays": "US",
+  "ville": "Moses Lake"
+ },
+ "WSSL": {
+  "nom": "Seletar Airport",
+  "pays": "SG",
+  "ville": "Seletar"
+ },
+ "WSSS": {
+  "nom": "Singapore Changi Airport",
+  "pays": "SG",
+  "ville": "Singapore"
  },
  "ZGSZ": {
   "nom": "Shenzhen Bao'an International Airport",
