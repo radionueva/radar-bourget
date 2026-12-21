@@ -1216,3 +1216,7 @@ date,heure_paris,immatriculation,indicatif,type,sens,aeroport,hex,source
 2026-12-21,11:08,CS-DXN,NJE283B,C56X,arrivée,,49130e,radar
 2026-12-21,11:10,F-HIBF,ASJ09BF,C510,départ,,39a025,radar
 2026-12-21,11:15,S5-CPD,VIO4M,C25M,arrivée,,506ce5,radar
+2026-12-21,11:59,OE-FPP,GAC945P,C510,arrivée,,440806,radar
+2026-12-21,12:01,PH-CBV,PHCBV,F2TH,arrivée,,485564,radar
+2026-12-21,12:04,N671Z,N671Z,GA6C,départ,,a8e1ae,radar
+2026-12-21,12:05,SP-CIT,BNI5T,C525,arrivée,,488912,radar
