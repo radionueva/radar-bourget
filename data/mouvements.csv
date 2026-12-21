@@ -1213,3 +1213,6 @@ date,heure_paris,immatriculation,indicatif,type,sens,aeroport,hex,source
 2026-12-21,10:10,N319PE,N319PE,GLF6,arrivée,,a3698a,radar
 2026-12-21,10:11,N319PE,N319PE,GLF6,départ,,a3698a,radar
 2026-12-21,10:13,9H-COB,AJD17OB,C25M,arrivée,,4d209d,radar
+2026-12-21,11:08,CS-DXN,NJE283B,C56X,arrivée,,49130e,radar
+2026-12-21,11:10,F-HIBF,ASJ09BF,C510,départ,,39a025,radar
+2026-12-21,11:15,S5-CPD,VIO4M,C25M,arrivée,,506ce5,radar
