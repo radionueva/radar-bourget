@@ -1127,3 +1127,5 @@ date,heure_paris,immatriculation,indicatif,type,sens,aeroport,hex,source
 2026-12-20,22:32,LX-MIC,SVW50MC,F2TH,départ,,4d0218,radar
 2026-12-20,23:54,F-HTTN,FYG34L,GL5T,arrivée,,39ce6d,radar
 2026-12-21,00:02,LZ-LUX,PJJ311A,PRM1,arrivée,,45214a,radar
+2026-12-21,05:44,N650TP,TWY740,GLF6,arrivée,,a88e71,radar
+2026-12-21,05:45,N650TP,TWY740,GLF6,départ,,a88e71,radar
