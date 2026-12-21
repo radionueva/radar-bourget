@@ -1223,3 +1223,5 @@ date,heure_paris,immatriculation,indicatif,type,sens,aeroport,hex,source
 2026-12-21,12:47,OO-JID,CCESC,C525,départ,,44a924,radar
 2026-12-21,12:51,OK-ELB,ELI30B,E55P,arrivée,,49d675,radar
 2026-12-21,13:32,LX-AIN,FYL82AN,C25A,arrivée,,4d0249,radar
+2026-12-21,14:35,LX-AIN,FYL25AN,C25A,départ,,4d0249,radar
+2026-12-21,14:39,OE-FPP,GAC306H,C510,départ,,440806,radar
