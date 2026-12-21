@@ -24,6 +24,11 @@
   "pays": "CA",
   "ville": "Montréal"
  },
+ "CYYR": {
+  "nom": "Goose Bay Airport",
+  "pays": "CA",
+  "ville": "Goose Bay"
+ },
  "EBAW": {
   "nom": "Antwerp International Airport (Deurne)",
   "pays": "BE",
@@ -93,6 +98,11 @@
   "nom": "Leipzig/Halle Airport",
   "pays": "DE",
   "ville": "Schkeuditz"
+ },
+ "EDDR": {
+  "nom": "Saarbrücken Airport",
+  "pays": "DE",
+  "ville": "Saarbrücken"
  },
  "EDDS": {
   "nom": "Stuttgart Airport",
@@ -439,6 +449,11 @@
   "pays": "FR",
   "ville": ""
  },
+ "GCGM": {
+  "nom": "La Gomera Airport",
+  "pays": "ES",
+  "ville": "Alajero"
+ },
  "GMME": {
   "nom": "Rabat-Salé Airport",
   "pays": "MA",
@@ -498,6 +513,11 @@
   "nom": "Fort Lauderdale Executive Airport",
   "pays": "US",
   "ville": "Fort Lauderdale"
+ },
+ "KGYY": {
+  "nom": "Gary/Chicago International Airport",
+  "pays": "US",
+  "ville": "Gary"
  },
  "KHOU": {
   "nom": "William P. Hobby Airport",
@@ -689,6 +709,11 @@
   "pays": "ES",
   "ville": "Valencia"
  },
+ "LEVD": {
+  "nom": "Valladolid Airport",
+  "pays": "ES",
+  "ville": "Valladolid"
+ },
  "LEZL": {
   "nom": "Seville Airport",
   "pays": "ES",
@@ -713,6 +738,11 @@
   "nom": "Toulouse-Francazal (BA 101) Air Base",
   "pays": "FR",
   "ville": "Toulouse/Francazal"
+ },
+ "LFBH": {
+  "nom": "La Rochelle Île de Ré Airport",
+  "pays": "FR",
+  "ville": "La Rochelle"
  },
  "LFBI": {
   "nom": "Poitiers-Biard Airport",
@@ -858,6 +888,11 @@
   "nom": "Toussus-le-Noble Airport",
   "pays": "FR",
   "ville": "Toussus-le-Noble"
+ },
+ "LFQQ": {
+  "nom": "Lille Airport",
+  "pays": "FR",
+  "ville": "Lesquin"
  },
  "LFRB": {
   "nom": "Brest Bretagne airport",
@@ -1053,6 +1088,11 @@
   "nom": "Malta International Airport",
   "pays": "MT",
   "ville": "Valletta"
+ },
+ "LMV": {
+  "nom": "Madivaru Airport",
+  "pays": "MV",
+  "ville": "Naifaru"
  },
  "LOWI": {
   "nom": "Innsbruck Airport",
