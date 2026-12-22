@@ -1305,3 +1305,5 @@ date,heure_paris,immatriculation,indicatif,type,sens,aeroport,hex,source
 2026-12-22,12:40,CS-CHJ,,CL35,départ,,490d0a,radar
 2026-12-22,13:28,9H-VEB,VJT643,E35L,arrivée,,4d21cd,radar
 2026-12-22,15:32,S5-VIK,FIX005,E35L,arrivée,,506c45,radar
+2026-12-22,17:23,T7-SSU,T7SSU,HDJT,départ,,500291,radar
+2026-12-22,17:23,9H-WFC,AXY472U,E35L,arrivée,,4d2094,radar
