@@ -1300,3 +1300,4 @@ date,heure_paris,immatriculation,indicatif,type,sens,aeroport,hex,source
 2026-12-21,22:23,9H-VCK,VJT405,CL35,arrivée,LIML,4d2119,opensky
 2026-12-21,22:52,T7-AFZ,AXJ001,GL7T,arrivée,HL53,500494,opensky
 2026-12-22,10:19,CS-DXV,NJE547P,C56X,arrivée,,491316,radar
+2026-12-22,11:09,OE-FWF,GAC787K,C510,arrivée,,4405da,radar
