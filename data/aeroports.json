@@ -154,6 +154,11 @@
   "pays": "DE",
   "ville": "Koblenz"
  },
+ "EDRZ": {
+  "nom": "Zweibrücken Airport",
+  "pays": "DE",
+  "ville": "Zweibrücken"
+ },
  "EDSB": {
   "nom": "Karlsruhe Baden-Baden Airport",
   "pays": "DE",
@@ -389,6 +394,11 @@
   "pays": "PL",
   "ville": "Katowice"
  },
+ "EPPO": {
+  "nom": "Poznań-Ławica Airport",
+  "pays": "PL",
+  "ville": "Poznań"
+ },
  "EPWA": {
   "nom": "Warsaw Chopin Airport",
   "pays": "PL",
@@ -464,6 +474,11 @@
   "pays": "SN",
   "ville": "Dakar"
  },
+ "HL53": {
+  "nom": "Abu Aisha Agricultural Aviation Airport",
+  "pays": "LY",
+  "ville": "Ghashir"
+ },
  "HLZW": {
   "nom": "Zuwarah International Airport",
   "pays": "LY",
@@ -479,6 +494,11 @@
   "pays": "IT",
   "ville": "Samolaco (SO)"
  },
+ "IT-0212": {
+  "nom": "Campo di Volo \"Air Patria\"",
+  "pays": "IT",
+  "ville": "Giuliano (NA)"
+ },
  "IT-0494": {
   "nom": "Il Gruccione Airfield",
   "pays": "IT",
@@ -493,6 +513,11 @@
   "nom": "Boston Logan International Airport",
   "pays": "US",
   "ville": "Boston"
+ },
+ "KCPS": {
+  "nom": "St Louis Downtown Airport",
+  "pays": "US",
+  "ville": "Cahokia/St Louis"
  },
  "KCXO": {
   "nom": "Conroe-North Houston Regional Airport",
@@ -754,6 +779,11 @@
   "pays": "FR",
   "ville": "Toulouse/Blagnac"
  },
+ "LFBT": {
+  "nom": "Tarbes-Lourdes-Pyrénées Airport",
+  "pays": "FR",
+  "ville": "Tarbes/Lourdes/Pyrénées"
+ },
  "LFBZ": {
   "nom": "Biarritz Pays Basque airport",
   "pays": "FR",
@@ -899,6 +929,11 @@
   "pays": "FR",
   "ville": "Brest"
  },
+ "LFRD": {
+  "nom": "Dinard Pleurtuit Saint-Malo airport",
+  "pays": "FR",
+  "ville": "Dinard"
+ },
  "LFRH": {
   "nom": "Lorient South Brittany (Bretagne Sud) Airport",
   "pays": "FR",
@@ -948,6 +983,11 @@
   "nom": "EuroAirport Basel–Mulhouse–Freiburg",
   "pays": "FR",
   "ville": "Bâle / Mulhouse"
+ },
+ "LFSN": {
+  "nom": "Nancy-Essey Airport",
+  "pays": "FR",
+  "ville": "Tomblaine"
  },
  "LFST": {
   "nom": "Strasbourg Airport",
