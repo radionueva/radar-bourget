@@ -1366,3 +1366,4 @@ date,heure_paris,immatriculation,indicatif,type,sens,aeroport,hex,source
 2026-12-22,22:00,PH-EBR,XRO1569,F900,arrivée,LSGG,484fa9,opensky
 2026-12-22,22:16,LX-EOS,SVW22ES,F900,arrivée,LSGG,4d0238,radar
 2026-12-23,01:19,N271GL,PVA351P,GLEX,arrivée,,a2aad4,radar
+2026-12-23,08:50,OE-FWF,GAC066W,C510,départ,,4405da,radar
