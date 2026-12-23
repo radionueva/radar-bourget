@@ -239,6 +239,11 @@
   "pays": "GB",
   "ville": "London"
  },
+ "EGKK": {
+  "nom": "London Gatwick Airport",
+  "pays": "GB",
+  "ville": "London"
+ },
  "EGLC": {
   "nom": "London City Airport",
   "pays": "GB",
@@ -298,6 +303,11 @@
   "nom": "Glasgow Airport",
   "pays": "GB",
   "ville": "Glasgow"
+ },
+ "EGSS": {
+  "nom": "London Stansted Airport",
+  "pays": "GB",
+  "ville": "London"
  },
  "EGTE": {
   "nom": "Exeter International Airport",
@@ -659,6 +669,11 @@
   "pays": "ES",
   "ville": "Alicante"
  },
+ "LEAP": {
+  "nom": "Ampuriabrava Airfield",
+  "pays": "ES",
+  "ville": "Empuriabrava"
+ },
  "LEBB": {
   "nom": "Bilbao Airport",
   "pays": "ES",
@@ -709,6 +724,11 @@
   "pays": "ES",
   "ville": "Málaga"
  },
+ "LEMH": {
+  "nom": "Menorca Airport",
+  "pays": "ES",
+  "ville": "Mahón (Maó)"
+ },
  "LEMU": {
   "nom": "Muchamiel Airfield",
   "pays": "ES",
@@ -758,6 +778,11 @@
   "nom": "Bordeaux–Mérignac Airport",
   "pays": "FR",
   "ville": "Bordeaux"
+ },
+ "LFBE": {
+  "nom": "Bergerac Dordogne-Périgord airport",
+  "pays": "FR",
+  "ville": "Bergerac"
  },
  "LFBF": {
   "nom": "Toulouse-Francazal (BA 101) Air Base",
@@ -894,6 +919,11 @@
   "pays": "FR",
   "ville": "Le Castellet"
  },
+ "LFMV": {
+  "nom": "Avignon Caumont airport",
+  "pays": "FR",
+  "ville": "Avignon"
+ },
  "LFMZ": {
   "nom": "Lézignan-Corbières Airfield",
   "pays": "FR",
@@ -903,6 +933,11 @@
   "nom": "Chalons Vatry airport",
   "pays": "FR",
   "ville": "Chalons en Champagne"
+ },
+ "LFOT": {
+  "nom": "Tours Val de Loire Airport",
+  "pays": "FR",
+  "ville": "Tours"
  },
  "LFPB": {
   "nom": "Paris-Le Bourget International Airport",
@@ -918,6 +953,11 @@
   "nom": "Toussus-le-Noble Airport",
   "pays": "FR",
   "ville": "Toussus-le-Noble"
+ },
+ "LFPV": {
+  "nom": "Vélizy-Villacoublay Air Base",
+  "pays": "FR",
+  "ville": "Vélizy-Villacoublay"
  },
  "LFQQ": {
   "nom": "Lille Airport",
@@ -984,6 +1024,11 @@
   "pays": "FR",
   "ville": "Bâle / Mulhouse"
  },
+ "LFSL": {
+  "nom": "Brive Souillac airport",
+  "pays": "FR",
+  "ville": "Brive"
+ },
  "LFSN": {
   "nom": "Nancy-Essey Airport",
   "pays": "FR",
@@ -998,6 +1043,11 @@
   "nom": "Toulon-Hyères Airport",
   "pays": "FR",
   "ville": "Hyères"
+ },
+ "LFTW": {
+  "nom": "Nîmes-Arles-Camargue Airport",
+  "pays": "FR",
+  "ville": "Nîmes/Garons"
  },
  "LFTZ": {
   "nom": "La Môle Airport",
@@ -1038,6 +1088,16 @@
   "nom": "Brindisi Airport",
   "pays": "IT",
   "ville": "Brindisi"
+ },
+ "LICJ": {
+  "nom": "Falcone–Borsellino Airport",
+  "pays": "IT",
+  "ville": "Palermo"
+ },
+ "LILO": {
+  "nom": "Caiolo Sondrio Airfield",
+  "pays": "IT",
+  "ville": "Caiolo (SO)"
  },
  "LIMC": {
   "nom": "Milan Malpensa International Airport",
@@ -1234,6 +1294,11 @@
   "pays": "TR",
   "ville": "Istanbul(Bakırköy)"
  },
+ "LTFJ": {
+  "nom": "Istanbul Sabiha Gökçen International Airport",
+  "pays": "TR",
+  "ville": "Pendik"
+ },
  "LTFM": {
   "nom": "İstanbul Airport",
   "pays": "TR",
@@ -1254,6 +1319,11 @@
   "pays": "SK",
   "ville": "Bratislava"
  },
+ "LZKZ": {
+  "nom": "Košice International Airport",
+  "pays": "SK",
+  "ville": "Košice"
+ },
  "MM35": {
   "nom": "Santa Barbara Municipal Airport",
   "pays": "MX",
@@ -1273,6 +1343,11 @@
   "nom": "Marka International (Amman Civil) Airport",
   "pays": "JO",
   "ville": "Amman"
+ },
+ "OLBA": {
+  "nom": "Beirut Rafic Hariri International Airport",
+  "pays": "LB",
+  "ville": "Beirut"
  },
  "OMAF": {
   "nom": "Futaysi Airport",
@@ -1318,6 +1393,11 @@
   "nom": "Moses Lake Municipal Airport",
   "pays": "US",
   "ville": "Moses Lake"
+ },
+ "WMSA": {
+  "nom": "Sultan Abdul Aziz Shah International Airport",
+  "pays": "MY",
+  "ville": "Subang"
  },
  "WSSL": {
   "nom": "Seletar Airport",
