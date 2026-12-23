@@ -1376,3 +1376,5 @@ date,heure_paris,immatriculation,indicatif,type,sens,aeroport,hex,source
 2026-12-23,11:30,D-CSCB,SCR187,C56X,départ,,3cefbd,radar
 2026-12-23,12:14,T7-EMILY,LSM350,CL35,arrivée,,50053d,radar
 2026-12-23,12:16,CS-PHX,NJE5EG,E55P,arrivée,,494118,radar
+2026-12-23,12:54,OE-FPP,GAC565D,C510,arrivée,,440806,radar
+2026-12-23,13:01,N899ST,N899ST,GL7T,arrivée,,ac6865,radar
