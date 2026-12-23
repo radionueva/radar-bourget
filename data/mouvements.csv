@@ -1369,3 +1369,7 @@ date,heure_paris,immatriculation,indicatif,type,sens,aeroport,hex,source
 2026-12-23,08:50,OE-FWF,GAC066W,C510,départ,,4405da,radar
 2026-12-23,09:52,9H-649FX,FJO649,GLF6,arrivée,,4d235f,radar
 2026-12-23,09:53,9H-649FX,FJO649,GLF6,départ,,4d235f,radar
+2026-12-23,10:33,CS-PHW,NJE540D,E55P,arrivée,,494117,radar
+2026-12-23,10:36,D-AJET,VJH738,E35L,arrivée,,3c68b4,radar
+2026-12-23,10:39,CS-CLE,NJE952L,CL60,départ,,490d85,radar
+2026-12-23,10:42,F-HXRG,IXR376,GLEX,arrivée,,39de26,radar
