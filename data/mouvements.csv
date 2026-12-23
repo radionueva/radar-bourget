@@ -1381,3 +1381,6 @@ date,heure_paris,immatriculation,indicatif,type,sens,aeroport,hex,source
 2026-12-23,14:48,CS-CLH,NJE944C,CL60,arrivée,,490d88,radar
 2026-12-23,15:31,F-HLRS,BEJ17S,E55P,départ,,39ae32,radar
 2026-12-23,15:37,F-HETA,FHETA,E55P,arrivée,,399260,radar
+2026-12-23,16:28,N2618K,N2618K,GL5T,départ,,a2862e,radar
+2026-12-23,16:35,T7-VSLK,T7VSLK,FA7X,arrivée,,500577,radar
+2026-12-23,16:37,CN-TMG,AOM428M,CL60,arrivée,,0201a5,radar
