@@ -1367,3 +1367,5 @@ date,heure_paris,immatriculation,indicatif,type,sens,aeroport,hex,source
 2026-12-22,22:16,LX-EOS,SVW22ES,F900,arrivée,LSGG,4d0238,radar
 2026-12-23,01:19,N271GL,PVA351P,GLEX,arrivée,,a2aad4,radar
 2026-12-23,08:50,OE-FWF,GAC066W,C510,départ,,4405da,radar
+2026-12-23,09:52,9H-649FX,FJO649,GLF6,arrivée,,4d235f,radar
+2026-12-23,09:53,9H-649FX,FJO649,GLF6,départ,,4d235f,radar
