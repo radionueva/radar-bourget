@@ -309,6 +309,11 @@
   "pays": "GB",
   "ville": "London"
  },
+ "EGTC": {
+  "nom": "Cranfield Airport",
+  "pays": "GB",
+  "ville": "Cranfield"
+ },
  "EGTE": {
   "nom": "Exeter International Airport",
   "pays": "GB",
@@ -444,6 +449,11 @@
   "pays": "SE",
   "ville": "Stockholm"
  },
+ "ESSD": {
+  "nom": "Dala Airport",
+  "pays": "SE",
+  "ville": "Borlange"
+ },
  "EVRA": {
   "nom": "Riga International Airport",
   "pays": "LV",
@@ -466,6 +476,16 @@
  },
  "FR-0645": {
   "nom": "Saint Pée sur Nivelle Airfield",
+  "pays": "FR",
+  "ville": ""
+ },
+ "FR-0716": {
+  "nom": "Brandes La Perouille Airfield",
+  "pays": "FR",
+  "ville": ""
+ },
+ "FR-0901": {
+  "nom": "Saint Médard de Presque Airfield",
   "pays": "FR",
   "ville": ""
  },
@@ -538,6 +558,11 @@
   "nom": "Fort Lauderdale Hollywood International Airport",
   "pays": "US",
   "ville": "Fort Lauderdale"
+ },
+ "KFOK": {
+  "nom": "Francis S Gabreski Airport",
+  "pays": "US",
+  "ville": "Westhampton Beach"
  },
  "KFRG": {
   "nom": "Republic Airport",
@@ -618,6 +643,11 @@
   "nom": "Portsmouth International Airport at Pease",
   "pays": "US",
   "ville": "Portsmouth"
+ },
+ "KPWM": {
+  "nom": "Portland International Jetport",
+  "pays": "US",
+  "ville": "Portland"
  },
  "KSFO": {
   "nom": "San Francisco International Airport",
@@ -814,6 +844,11 @@
   "pays": "FR",
   "ville": "Biarritz"
  },
+ "LFCC": {
+  "nom": "Cahors Lalbenque airport",
+  "pays": "FR",
+  "ville": "Cahors"
+ },
  "LFCK": {
   "nom": "Castres Mazamet Airport",
   "pays": "FR",
@@ -889,6 +924,11 @@
   "pays": "FR",
   "ville": "Grenoble"
  },
+ "LFLU": {
+  "nom": "Valence-Chabeuil Airport",
+  "pays": "FR",
+  "ville": "Chabeuil"
+ },
  "LFLX": {
   "nom": "Châteauroux Déols airport",
   "pays": "FR",
@@ -918,6 +958,11 @@
   "nom": "Le Castellet Airport",
   "pays": "FR",
   "ville": "Le Castellet"
+ },
+ "LFMT": {
+  "nom": "Montpellier-Méditerranée Airport",
+  "pays": "FR",
+  "ville": "Montpellier/Méditerranée"
  },
  "LFMV": {
   "nom": "Avignon Caumont airport",
@@ -1163,6 +1208,11 @@
   "nom": "Florence Airport, Peretola",
   "pays": "IT",
   "ville": "Firenze (FI)"
+ },
+ "LIRS": {
+  "nom": "Grosseto Corrado Baccarini Air Base / Grosseto Airport",
+  "pays": "IT",
+  "ville": "Grosseto (GR)"
  },
  "LIRZ": {
   "nom": "Perugia San Francesco d'Assisi – Umbria International Airport",
