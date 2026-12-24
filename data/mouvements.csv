@@ -1471,3 +1471,4 @@ date,heure_paris,immatriculation,indicatif,type,sens,aeroport,hex,source
 2026-12-23,21:12,9H-XOA,VJT691,C56X,arrivée,,4d235d,opensky
 2026-12-23,21:36,9H-JGR,AJD19ST,CL60,arrivée,EGKB,4d20b9,opensky
 2026-12-23,21:45,T7-ARES,T7ARES,GLEX,départ,LTFJ,500463,opensky
+2026-12-24,10:26,D-IFRT,PAV671,C25A,départ,,3e2649,radar
