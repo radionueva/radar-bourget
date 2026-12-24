@@ -1473,3 +1473,5 @@ date,heure_paris,immatriculation,indicatif,type,sens,aeroport,hex,source
 2026-12-23,21:45,T7-ARES,T7ARES,GLEX,départ,LTFJ,500463,opensky
 2026-12-24,10:26,D-IFRT,PAV671,C25A,départ,,3e2649,radar
 2026-12-24,12:12,F-HIPE,PEA301,E55P,arrivée,,39a1e4,radar
+2026-12-24,14:46,LX-PCM,JFA69L,PC24,départ,,4d02e1,radar
+2026-12-24,14:48,CS-CHJ,NJE585F,CL35,départ,,490d0a,radar
