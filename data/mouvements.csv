@@ -1475,3 +1475,5 @@ date,heure_paris,immatriculation,indicatif,type,sens,aeroport,hex,source
 2026-12-24,12:12,F-HIPE,PEA301,E55P,arrivée,,39a1e4,radar
 2026-12-24,14:46,LX-PCM,JFA69L,PC24,départ,,4d02e1,radar
 2026-12-24,14:48,CS-CHJ,NJE585F,CL35,départ,,490d0a,radar
+2026-12-24,16:19,OE-FZA,GAC676L,C510,arrivée,,44058f,radar
+2026-12-24,16:27,LX-LXL,SVW51XL,FA8X,départ,,4d0233,radar
