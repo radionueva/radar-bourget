@@ -69,6 +69,11 @@
   "pays": "DE",
   "ville": "Frankfurt am Main"
  },
+ "EDDG": {
+  "nom": "Münster Osnabrück Airport",
+  "pays": "DE",
+  "ville": "Greven"
+ },
  "EDDH": {
   "nom": "Hamburg Helmut Schmidt Airport",
   "pays": "DE",
@@ -183,6 +188,16 @@
   "nom": "Kittilä International Airport",
   "pays": "FI",
   "ville": "Kittilä"
+ },
+ "EGAC": {
+  "nom": "George Best Belfast City Airport",
+  "pays": "GB",
+  "ville": "Belfast"
+ },
+ "EGBB": {
+  "nom": "Birmingham Airport",
+  "pays": "GB",
+  "ville": "Birmingham"
  },
  "EGBP": {
   "nom": "Cotswold Airport",
@@ -464,6 +479,11 @@
   "pays": "LT",
   "ville": "Vilnius"
  },
+ "FACT": {
+  "nom": "Cape Town International Airport",
+  "pays": "ZA",
+  "ville": "Cape Town"
+ },
  "FR-0229": {
   "nom": "Hôtel Ariana Heliport",
   "pays": "FR",
@@ -659,6 +679,11 @@
   "pays": "US",
   "ville": "Houston"
  },
+ "KSTL": {
+  "nom": "St. Louis Lambert International Airport",
+  "pays": "US",
+  "ville": "St Louis"
+ },
  "KSTP": {
   "nom": "Saint Paul Downtown Holman Field",
   "pays": "US",
@@ -678,6 +703,11 @@
   "nom": "McGhee Tyson Airport",
   "pays": "US",
   "ville": "Knoxville/Maryville"
+ },
+ "KVNY": {
+  "nom": "Van Nuys Airport",
+  "pays": "US",
+  "ville": "Van Nuys"
  },
  "LBSF": {
   "nom": "Sofia Airport",
@@ -1278,6 +1308,11 @@
   "nom": "Francisco de Sá Carneiro Airport",
   "pays": "PT",
   "ville": "Porto"
+ },
+ "LRBV": {
+  "nom": "Brașov-Ghimbav International Airport",
+  "pays": "RO",
+  "ville": "Brașov (Ghimbav)"
  },
  "LRIA": {
   "nom": "Iaşi International Airport",
