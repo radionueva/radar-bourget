@@ -1549,3 +1549,4 @@ date,heure_paris,immatriculation,indicatif,type,sens,aeroport,hex,source
 2026-12-25,20:17,9H-VCP,VJT407,CL35,arrivée,LEMI,4d2374,opensky
 2026-12-25,20:27,F-HPLU,FHPLU,C25M,départ,LFRI,39bd74,radar
 2026-12-26,08:08,LZ-LUX,PJJ311A,PRM1,départ,,45214a,radar
+2026-12-26,09:00,LX-WFM,JFA24A,FA7X,départ,,4d02a6,radar
