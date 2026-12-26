@@ -1557,3 +1557,5 @@ date,heure_paris,immatriculation,indicatif,type,sens,aeroport,hex,source
 2026-12-26,11:09,CS-PHQ,NJE3LV,E55P,arrivée,,494111,radar
 2026-12-26,11:46,F-GPNJ,LEA126J,F900,départ,,393da9,radar
 2026-12-26,12:47,D-AJET,VJH738,E35L,arrivée,,3c68b4,radar
+2026-12-26,14:17,LZ-LUX,PJJ311A,PRM1,départ,,45214a,radar
+2026-12-26,14:24,LX-PCL,JFA99J,PC24,départ,,4d02df,radar
