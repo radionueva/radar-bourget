@@ -1567,3 +1567,5 @@ date,heure_paris,immatriculation,indicatif,type,sens,aeroport,hex,source
 2026-12-26,16:45,CS-CHK,NJE340W,CL35,départ,,490d0b,radar
 2026-12-26,17:25,CS-CHC,NJE824R,CL35,arrivée,,490d03,radar
 2026-12-26,17:59,CS-PHS,NJE5MH,E55P,arrivée,,494113,radar
+2026-12-26,18:59,A7-CGH,QQE254,GLF6,arrivée,,06a1cd,radar
+2026-12-26,19:01,A7-CGH,QQE254,GLF6,départ,,06a1cd,radar
