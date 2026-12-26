@@ -789,6 +789,11 @@
   "pays": "ES",
   "ville": "Mahón (Maó)"
  },
+ "LEMI": {
+  "nom": "Region of Murcia International Airport",
+  "pays": "ES",
+  "ville": "Corvera"
+ },
  "LEMU": {
   "nom": "Muchamiel Airfield",
   "pays": "ES",
@@ -1378,6 +1383,11 @@
   "nom": "İstanbul Atatürk Airport",
   "pays": "TR",
   "ville": "Istanbul(Bakırköy)"
+ },
+ "LTFB": {
+  "nom": "Selçuk Efes Airport",
+  "pays": "TR",
+  "ville": "Selçuk"
  },
  "LTFJ": {
   "nom": "Istanbul Sabiha Gökçen International Airport",
