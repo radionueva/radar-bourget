@@ -1676,3 +1676,5 @@ date,heure_paris,immatriculation,indicatif,type,sens,aeroport,hex,source
 2026-12-27,14:01,F-GOFX,DSO27FX,F900,arrivée,,3938b7,radar
 2026-12-27,14:08,CS-PHB,NJE808A,E55P,arrivée,,494102,radar
 2026-12-27,15:26,OO-VMF,OOVMF,C56X,départ,,44d9a6,radar
+2026-12-27,16:00,LX-FDA,LXFDA,FA7X,arrivée,,4d0203,radar
+2026-12-27,16:07,F-HSTB,TLJ886G,E35L,arrivée,,39ca61,radar
