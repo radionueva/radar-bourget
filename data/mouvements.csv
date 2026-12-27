@@ -1570,3 +1570,4 @@ date,heure_paris,immatriculation,indicatif,type,sens,aeroport,hex,source
 2026-12-26,18:59,A7-CGH,QQE254,GLF6,arrivée,,06a1cd,radar
 2026-12-26,19:01,A7-CGH,QQE254,GLF6,départ,,06a1cd,radar
 2026-12-26,21:23,D-ATMJ,DLY316J,CL60,arrivée,,3c0bd2,radar
+2026-12-27,02:41,D-AIFH,VJH961,FA7X,arrivée,,3c64c8,radar
