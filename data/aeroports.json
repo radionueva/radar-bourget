@@ -404,6 +404,11 @@
   "pays": "LU",
   "ville": "Luxembourg"
  },
+ "ENAL": {
+  "nom": "Ålesund Airport",
+  "pays": "NO",
+  "ville": "Ålesund"
+ },
  "ENGM": {
   "nom": "Oslo Airport",
   "pays": "NO",
@@ -693,6 +698,11 @@
   "nom": "Teterboro Airport",
   "pays": "US",
   "ville": "Teterboro"
+ },
+ "KTPA": {
+  "nom": "Tampa International Airport",
+  "pays": "US",
+  "ville": "Tampa"
  },
  "KTTN": {
   "nom": "Trenton Mercer Airport",
@@ -1034,6 +1044,11 @@
   "pays": "FR",
   "ville": "Toussus-le-Noble"
  },
+ "LFPO": {
+  "nom": "Paris-Orly Airport",
+  "pays": "FR",
+  "ville": "Paris (Orly"
+ },
  "LFPV": {
   "nom": "Vélizy-Villacoublay Air Base",
   "pays": "FR",
@@ -1344,6 +1359,11 @@
   "pays": "CH",
   "ville": "Payerne"
  },
+ "LSTS": {
+  "nom": "Sankt Stephan Airfield",
+  "pays": "CH",
+  "ville": "Sankt Stephan"
+ },
  "LSZA": {
   "nom": "Lugano Airport",
   "pays": "CH",
@@ -1483,6 +1503,11 @@
   "nom": "Tbilisi International Airport",
   "pays": "GE",
   "ville": "Tbilisi"
+ },
+ "VABB": {
+  "nom": "Chhatrapati Shivaji Maharaj International Airport",
+  "pays": "IN",
+  "ville": "Mumbai"
  },
  "W20": {
   "nom": "Moses Lake Municipal Airport",
