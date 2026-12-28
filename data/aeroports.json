@@ -54,6 +54,11 @@
   "pays": "BE",
   "ville": "Steenokkerzeel"
  },
+ "EDAB": {
+  "nom": "Bautzen Airfield",
+  "pays": "DE",
+  "ville": "Kubschütz"
+ },
  "EDDB": {
   "nom": "Berlin Brandenburg Airport",
   "pays": "DE",
@@ -183,6 +188,11 @@
   "nom": "Westerland Sylt Airport",
   "pays": "DE",
   "ville": "Sylt"
+ },
+ "EFHK": {
+  "nom": "Helsinki Vantaa Airport",
+  "pays": "FI",
+  "ville": "Helsinki (Vantaa)"
  },
  "EFKT": {
   "nom": "Kittilä International Airport",
@@ -318,6 +328,11 @@
   "nom": "Glasgow Airport",
   "pays": "GB",
   "ville": "Glasgow"
+ },
+ "EGSH": {
+  "nom": "Norwich Airport",
+  "pays": "GB",
+  "ville": "Norwich"
  },
  "EGSS": {
   "nom": "London Stansted Airport",
@@ -514,6 +529,11 @@
   "pays": "FR",
   "ville": ""
  },
+ "FR-1156": {
+  "nom": "Chanaz Airfield",
+  "pays": "FR",
+  "ville": "Chanaz"
+ },
  "GCGM": {
   "nom": "La Gomera Airport",
   "pays": "ES",
@@ -523,6 +543,11 @@
   "nom": "Rabat-Salé Airport",
   "pays": "MA",
   "ville": "Rabat"
+ },
+ "GMTN": {
+  "nom": "Sania Ramel Airport",
+  "pays": "MA",
+  "ville": "Tétouan"
  },
  "GOOY": {
   "nom": "Léopold Sédar Senghor International Airport",
@@ -693,6 +718,11 @@
   "nom": "Saint Paul Downtown Holman Field",
   "pays": "US",
   "ville": "Saint Paul"
+ },
+ "KSUS": {
+  "nom": "Spirit of St Louis Airport",
+  "pays": "US",
+  "ville": "St Louis"
  },
  "KTEB": {
   "nom": "Teterboro Airport",
@@ -928,6 +958,11 @@
   "nom": "Ajaccio Napoléon Bonaparte airport",
   "pays": "FR",
   "ville": "Ajaccio"
+ },
+ "LFKY": {
+  "nom": "Belley-Peyrieu Airfield",
+  "pays": "FR",
+  "ville": "Peyrieu"
  },
  "LFLA": {
   "nom": "Auxerre Branches airport",
@@ -1274,6 +1309,11 @@
   "pays": "CZ",
   "ville": "Karlovy Vary"
  },
+ "LKMT": {
+  "nom": "Leoš Janáček Airport Ostrava",
+  "pays": "CZ",
+  "ville": "Mošnov"
+ },
  "LKPR": {
   "nom": "Václav Havel Airport Prague",
   "pays": "CZ",
@@ -1404,6 +1444,16 @@
   "pays": "TR",
   "ville": "Istanbul(Bakırköy)"
  },
+ "LTBS": {
+  "nom": "Dalaman International Airport",
+  "pays": "TR",
+  "ville": "Dalaman"
+ },
+ "LTCG": {
+  "nom": "Trabzon International Airport",
+  "pays": "TR",
+  "ville": "Trabzon"
+ },
  "LTFB": {
   "nom": "Selçuk Efes Airport",
   "pays": "TR",
@@ -1498,6 +1548,11 @@
   "nom": "El Dorado International Airport",
   "pays": "CO",
   "ville": "Bogota"
+ },
+ "TVSC": {
+  "nom": "Canouan Airport",
+  "pays": "VC",
+  "ville": "Canouan"
  },
  "UGTB": {
   "nom": "Tbilisi International Airport",
