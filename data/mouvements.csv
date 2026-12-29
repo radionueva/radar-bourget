@@ -1809,3 +1809,6 @@ date,heure_paris,immatriculation,indicatif,type,sens,aeroport,hex,source
 2026-12-28,23:10,SX-AQG,RJB101,C56X,arrivée,EDDH,468627,radar
 2026-12-29,11:00,HB-JTP,HUE6,FA6X,départ,,4b19c1,radar
 2026-12-29,11:03,CS-PHE,NJE470R,E55P,arrivée,,494105,radar
+2026-12-29,11:44,9H-ASJ,AJD26SJ,C68A,arrivée,,4d229b,radar
+2026-12-29,11:47,D-CSUN,VJH365,C56X,départ,,3cf19d,radar
+2026-12-29,11:53,F-HERE,ASJ07RE,C510,arrivée,,399224,radar
