@@ -24,6 +24,11 @@
   "pays": "CA",
   "ville": "Montréal"
  },
+ "CYVR": {
+  "nom": "Vancouver International Airport",
+  "pays": "CA",
+  "ville": "Vancouver"
+ },
  "CYYR": {
   "nom": "Goose Bay Airport",
   "pays": "CA",
@@ -569,6 +574,11 @@
   "pays": "IT",
   "ville": "Calatabiano (CT)"
  },
+ "IT-0068": {
+  "nom": "Chatelair Airfield",
+  "pays": "IT",
+  "ville": "Nus (AO)"
+ },
  "IT-0085": {
   "nom": "Samolaco Airfield",
   "pays": "IT",
@@ -583,6 +593,11 @@
   "nom": "Il Gruccione Airfield",
   "pays": "IT",
   "ville": "Collesalvetti (LI)"
+ },
+ "IT-0721": {
+  "nom": "Aviosuperficie Fly Team Paceco (TPPAC)",
+  "pays": "IT",
+  "ville": "Paceco"
  },
  "KBGR": {
   "nom": "Bangor International Airport",
@@ -603,6 +618,11 @@
   "nom": "Conroe-North Houston Regional Airport",
   "pays": "US",
   "ville": "Houston"
+ },
+ "KEWR": {
+  "nom": "Newark Liberty International Airport",
+  "pays": "US",
+  "ville": "Newark"
  },
  "KFLL": {
   "nom": "Fort Lauderdale Hollywood International Airport",
@@ -648,6 +668,11 @@
   "nom": "George Bush Intercontinental Airport",
   "pays": "US",
   "ville": "Houston"
+ },
+ "KJFK": {
+  "nom": "John F. Kennedy International Airport",
+  "pays": "US",
+  "ville": "New York"
  },
  "KLAX": {
   "nom": "Los Angeles International Airport",
@@ -744,10 +769,20 @@
   "pays": "US",
   "ville": "Knoxville/Maryville"
  },
+ "KUGN": {
+  "nom": "Waukegan National Airport",
+  "pays": "US",
+  "ville": "Chicago/Waukegan"
+ },
  "KVNY": {
   "nom": "Van Nuys Airport",
   "pays": "US",
   "ville": "Van Nuys"
+ },
+ "KVRB": {
+  "nom": "Vero Beach Regional Airport",
+  "pays": "US",
+  "ville": "Vero Beach"
  },
  "LBSF": {
   "nom": "Sofia Airport",
@@ -953,6 +988,11 @@
   "nom": "Angers Marcé airport",
   "pays": "FR",
   "ville": "Angers"
+ },
+ "LFKF": {
+  "nom": "Figari Sud-Corse Airport",
+  "pays": "FR",
+  "ville": "Figari"
  },
  "LFKJ": {
   "nom": "Ajaccio Napoléon Bonaparte airport",
@@ -1524,6 +1564,11 @@
   "pays": "AE",
   "ville": "Dubai(Jebel Ali)"
  },
+ "OPLA": {
+  "nom": "Allama Iqbal International Airport",
+  "pays": "PK",
+  "ville": "Lahore"
+ },
  "OTBD": {
   "nom": "Doha International Airport",
   "pays": "QA",
@@ -1548,6 +1593,16 @@
   "nom": "El Dorado International Airport",
   "pays": "CO",
   "ville": "Bogota"
+ },
+ "TIST": {
+  "nom": "Cyril E. King Airport",
+  "pays": "VI",
+  "ville": "Charlotte Amalie"
+ },
+ "TJIG": {
+  "nom": "Fernando Luis Ribas Dominicci Airport",
+  "pays": "PR",
+  "ville": "San Juan"
  },
  "TVSC": {
   "nom": "Canouan Airport",
