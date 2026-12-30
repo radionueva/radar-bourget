@@ -1878,3 +1878,5 @@ date,heure_paris,immatriculation,indicatif,type,sens,aeroport,hex,source
 2026-12-30,11:27,CS-CLE,NJE5LE,CL60,départ,,490d85,radar
 2026-12-30,12:13,F-HJCP,DSO28ZO,FA7X,arrivée,,39a44f,radar
 2026-12-30,13:37,YR-TRC,TOY260,CL30,arrivée,,4a5243,radar
+2026-12-30,17:22,OE-FZC,GAC928P,C510,arrivée,,440591,radar
+2026-12-30,17:24,F-HLRK,FHLRK,C25M,arrivée,,39ae2a,radar
