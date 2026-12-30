@@ -1872,3 +1872,6 @@ date,heure_paris,immatriculation,indicatif,type,sens,aeroport,hex,source
 2026-12-29,20:32,N101QS,N101QS,GL5T,arrivée,KIAD,a009da,radar
 2026-12-29,20:35,YR-WHO,MYJ914,HDJT,arrivée,LKPD,4a5d0f,radar
 2026-12-30,00:03,CS-DOT,VVV431,C25A,arrivée,,4911f4,radar
+2026-12-30,10:38,CS-GLG,NJE915G,GLEX,arrivée,,491d87,radar
+2026-12-30,10:40,CS-GLG,NJE915G,GLEX,départ,,491d87,radar
+2026-12-30,10:42,D-ANXA,VJH772,E35L,arrivée,,3c7b01,radar
