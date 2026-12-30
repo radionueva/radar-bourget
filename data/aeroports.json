@@ -189,6 +189,11 @@
   "pays": "DE",
   "ville": "Braunschweig"
  },
+ "EDVK": {
+  "nom": "Kassel Airport",
+  "pays": "DE",
+  "ville": "Calden"
+ },
  "EDXW": {
   "nom": "Westerland Sylt Airport",
   "pays": "DE",
@@ -464,6 +469,11 @@
   "pays": "PL",
   "ville": "Wrocław"
  },
+ "EPZG": {
+  "nom": "Zielona Góra-Babimost Airport",
+  "pays": "PL",
+  "ville": "Nowe Kramsko"
+ },
  "ES-0114": {
   "nom": "Aeródromo \"Puente de Genave\"",
   "pays": "ES",
@@ -478,6 +488,11 @@
   "nom": "Göteborg Landvetter Airport",
   "pays": "SE",
   "ville": "Göteborg"
+ },
+ "ESNZ": {
+  "nom": "Åre Östersund Airport",
+  "pays": "SE",
+  "ville": "Östersund"
  },
  "ESSA": {
   "nom": "Stockholm-Arlanda Airport",
@@ -663,6 +678,11 @@
   "nom": "Town of East Hampton Airport",
   "pays": "US",
   "ville": "East Hampton"
+ },
+ "KIAD": {
+  "nom": "Washington Dulles International Airport",
+  "pays": "US",
+  "ville": "Dulles"
  },
  "KIAH": {
   "nom": "George Bush Intercontinental Airport",
@@ -974,6 +994,11 @@
   "pays": "FR",
   "ville": "Colmar"
  },
+ "LFHP": {
+  "nom": "Le Puy-Loudes Airfield",
+  "pays": "FR",
+  "ville": "Chaspuzac"
+ },
  "LFIX": {
   "nom": "Itxassou Airfield",
   "pays": "FR",
@@ -1064,6 +1089,11 @@
   "pays": "FR",
   "ville": "Cannes"
  },
+ "LFMK": {
+  "nom": "Carcassonne Salvaza Airport",
+  "pays": "FR",
+  "ville": "Carcassonne"
+ },
  "LFML": {
   "nom": "Marseille Provence Airport",
   "pays": "FR",
@@ -1073,6 +1103,11 @@
   "nom": "Nice-Côte d'Azur Airport",
   "pays": "FR",
   "ville": "Nice"
+ },
+ "LFMP": {
+  "nom": "Perpignan-Rivesaltes (Llabanère) Airport",
+  "pays": "FR",
+  "ville": "Perpignan/Rivesaltes"
  },
  "LFMQ": {
   "nom": "Le Castellet Airport",
@@ -1354,6 +1389,11 @@
   "pays": "CZ",
   "ville": "Mošnov"
  },
+ "LKPD": {
+  "nom": "Pardubice Airport",
+  "pays": "CZ",
+  "ville": "Pardubice"
+ },
  "LKPR": {
   "nom": "Václav Havel Airport Prague",
   "pays": "CZ",
@@ -1403,6 +1443,11 @@
   "nom": "Faro - Gago Coutinho International Airport",
   "pays": "PT",
   "ville": "Faro"
+ },
+ "LPMA": {
+  "nom": "Cristiano Ronaldo International Airport",
+  "pays": "PT",
+  "ville": "Funchal"
  },
  "LPPR": {
   "nom": "Francisco de Sá Carneiro Airport",
