@@ -1934,3 +1934,5 @@ date,heure_paris,immatriculation,indicatif,type,sens,aeroport,hex,source
 2026-12-31,12:21,D-CRSM,LUA121P,C56X,arrivée,,3ceec4,radar
 2026-12-31,15:00,HB-VXZ,HBVXZ,PC24,arrivée,,4b39e3,radar
 2026-12-31,15:47,HB-VXZ,HBVXZ,PC24,départ,,4b39e3,radar
+2026-12-31,19:54,OK-UFF,SUA6B,C56X,arrivée,,49d677,radar
+2026-12-31,19:59,N109QS,N109QS,GL5T,arrivée,,a02792,radar
