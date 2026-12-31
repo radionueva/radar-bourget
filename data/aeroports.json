@@ -414,6 +414,11 @@
   "pays": "IE",
   "ville": "Shannon"
  },
+ "EKCH": {
+  "nom": "Copenhagen Kastrup Airport",
+  "pays": "DK",
+  "ville": "Copenhagen"
+ },
  "EKOD": {
   "nom": "Odense Hans Christian Andersen Airport",
   "pays": "DK",
@@ -488,6 +493,11 @@
   "nom": "Göteborg Landvetter Airport",
   "pays": "SE",
   "ville": "Göteborg"
+ },
+ "ESGT": {
+  "nom": "Trollhättan-Vänersborg Airport",
+  "pays": "SE",
+  "ville": "Trollhättan"
  },
  "ESNZ": {
   "nom": "Åre Östersund Airport",
@@ -613,6 +623,11 @@
   "nom": "Aviosuperficie Fly Team Paceco (TPPAC)",
   "pays": "IT",
   "ville": "Paceco"
+ },
+ "KBDL": {
+  "nom": "Bradley International Airport",
+  "pays": "US",
+  "ville": "Hartford"
  },
  "KBGR": {
   "nom": "Bangor International Airport",
@@ -963,6 +978,11 @@
   "nom": "Toulouse-Blagnac Airport",
   "pays": "FR",
   "ville": "Toulouse/Blagnac"
+ },
+ "LFBP": {
+  "nom": "Pau Pyrénées Airport",
+  "pays": "FR",
+  "ville": "Pau/Pyrénées (Uzein)"
  },
  "LFBT": {
   "nom": "Tarbes-Lourdes-Pyrénées Airport",
@@ -1454,6 +1474,11 @@
   "pays": "PT",
   "ville": "Porto"
  },
+ "LRBS": {
+  "nom": "Bucharest Băneasa Aurel Vlaicu International Airport",
+  "pays": "RO",
+  "ville": "Bucharest"
+ },
  "LRBV": {
   "nom": "Brașov-Ghimbav International Airport",
   "pays": "RO",
@@ -1584,6 +1609,11 @@
   "pays": "MX",
   "ville": "Toluca"
  },
+ "MMVR": {
+  "nom": "General Heriberto Jara International Airport",
+  "pays": "MX",
+  "ville": "Veracruz"
+ },
  "MN92": {
   "nom": "Lennartson Airport",
   "pays": "US",
@@ -1664,10 +1694,20 @@
   "pays": "IN",
   "ville": "Mumbai"
  },
+ "VMMC": {
+  "nom": "Macau International Airport",
+  "pays": "MO",
+  "ville": "Nossa Senhora do Carmo"
+ },
  "W20": {
   "nom": "Moses Lake Municipal Airport",
   "pays": "US",
   "ville": "Moses Lake"
+ },
+ "WIBT": {
+  "nom": "Raja Haji Abdullah Airport",
+  "pays": "ID",
+  "ville": "Tanjung Balai-Karinmunbesar Island"
  },
  "WMSA": {
   "nom": "Sultan Abdul Aziz Shah International Airport",
