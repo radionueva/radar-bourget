@@ -754,6 +754,11 @@
   "pays": "US",
   "ville": "Portsmouth"
  },
+ "KPVU": {
+  "nom": "Provo Municipal Airport",
+  "pays": "US",
+  "ville": "Provo"
+ },
  "KPWM": {
   "nom": "Portland International Jetport",
   "pays": "US",
@@ -1103,6 +1108,11 @@
   "nom": "Lyon Bron Airport",
   "pays": "FR",
   "ville": "Chassieu"
+ },
+ "LFMA": {
+  "nom": "Aix Les Milles airport",
+  "pays": "FR",
+  "ville": "Aix en Provence"
  },
  "LFMD": {
   "nom": "Cannes Mandelieu Airport",
