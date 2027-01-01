@@ -1968,3 +1968,4 @@ date,heure_paris,immatriculation,indicatif,type,sens,aeroport,hex,source
 2026-12-31,21:04,CN-TMM,CNTMM,GL5T,arrivée,,0201d9,opensky
 2026-12-31,21:57,CN-TMM,CNTMM,GL5T,départ,,0201d9,opensky
 2027-01-01,14:27,D-AAAY,DLY658E,CL60,arrivée,,3c4439,radar
+2027-01-01,18:26,9H-VJN,VJT861,GLEX,départ,,4d20f6,radar
