@@ -2003,3 +2003,4 @@ date,heure_paris,immatriculation,indicatif,type,sens,aeroport,hex,source
 2027-01-01,23:12,9H-VJU,VJT946,GLEX,arrivée,,4d2130,opensky
 2027-01-01,23:39,F-GOFX,DSO31FX,F900,arrivée,LTFM,3938b7,radar
 2027-01-02,11:11,OK-ANN,BOH812,E55P,arrivée,,49d69a,radar
+2027-01-02,12:17,F-HJJV,VLJ855H,C25A,arrivée,,39a535,radar
